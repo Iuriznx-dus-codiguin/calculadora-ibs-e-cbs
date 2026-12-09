@@ -1,0 +1,805 @@
+{
+ "brand": "Reforma Fácil",
+ "version": "v1.1 — 09/12/2026",
+ "scenarios": [
+  {
+   "name": "Proposta do Senado — CBS 10,5% em 2027 (aprovada na CAE em 09/12/2026; falta o Plenário)",
+   "cbs2728": 0.105,
+   "cbs2933": 0.088,
+   "ibsRef": 0.177,
+   "note": "A CAE aprovou em 09/12/2026 a referência de 10,5% para 2027; o Plenário tem até 15/12/2026. Em 2027–2028 a CBS cobrada é 0,1 ponto menor (IBS-teste de 0,1%). Referência total de 2033 = teto legal 26,5%."
+  },
+  {
+   "name": "Cálculo do TCU — CBS 11,3% em 2027 (vale se o Plenário não votar até 15/12/2026)",
+   "cbs2728": 0.113,
+   "cbs2933": 0.088,
+   "ibsRef": 0.177,
+   "note": "Cálculo do TCU de 28/10/2026. Se o Senado não fixar outro valor por resolução no prazo, este é o valor que prevalece."
+  },
+  {
+   "name": "Conservador — estimativa CGIBS 27,91% (CBS 9,21% + IBS 18,7%)",
+   "cbs2728": 0.113,
+   "cbs2933": 0.0921,
+   "ibsRef": 0.187,
+   "note": "Resolução CGIBS nº 14/2026 (estimativa acima do teto de 26,5%). Cenário de estresse."
+  },
+  {
+   "name": "Personalizado (edite as células amarelas)",
+   "cbs2728": 0.105,
+   "cbs2933": 0.088,
+   "ibsRef": 0.177,
+   "note": "Preencha suas próprias alíquotas de referência."
+  }
+ ],
+ "years": [
+  "HOJE",
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031,
+  2032,
+  2033
+ ],
+ "phase": {
+  "HOJE": 0,
+  "2026": 0,
+  "2027": 0,
+  "2028": 0,
+  "2029": 0.1,
+  "2030": 0.2,
+  "2031": 0.3,
+  "2032": 0.4,
+  "2033": 1.0
+ },
+ "pc": {
+  "HOJE": 1,
+  "2026": 1,
+  "2027": 0,
+  "2028": 0,
+  "2029": 0,
+  "2030": 0,
+  "2031": 0,
+  "2032": 0,
+  "2033": 0
+ },
+ "res": {
+  "HOJE": 1,
+  "2026": 1,
+  "2027": 1,
+  "2028": 1,
+  "2029": 0.9,
+  "2030": 0.8,
+  "2031": 0.7,
+  "2032": 0.6,
+  "2033": 0
+ },
+ "ipi": {
+  "HOJE": 1,
+  "2026": 1,
+  "2027": 0,
+  "2028": 0,
+  "2029": 0,
+  "2030": 0,
+  "2031": 0,
+  "2032": 0,
+  "2033": 0
+ },
+ "test": {
+  "HOJE": 0,
+  "2026": 1
+ },
+ "treatments": [
+  {
+   "name": "Padrão (sem redução)",
+   "reduction": 0.0,
+   "keepCredit": true,
+   "legal": "LC 214/2025, art. 18 e 19",
+   "who": "Regra geral: bens e serviços sem tratamento favorecido."
+  },
+  {
+   "name": "Redução de 30%",
+   "reduction": 0.3,
+   "keepCredit": true,
+   "legal": "LC 214/2025, art. 127",
+   "who": "18 profissões intelectuais regulamentadas (advocacia, contabilidade, engenharia, arquitetura etc.). Rol taxativo; PJ exige requisitos."
+  },
+  {
+   "name": "Redução de 40%",
+   "reduction": 0.4,
+   "keepCredit": true,
+   "legal": "LC 214/2025, arts. 273-291",
+   "who": "Bares e restaurantes, hotelaria, parques, agências de turismo e certos transportes. Adquirente não tem crédito (arts. 276 e 283)."
+  },
+  {
+   "name": "Redução de 50%",
+   "reduction": 0.5,
+   "keepCredit": true,
+   "legal": "LC 214/2025, art. 261",
+   "who": "Alienação de bens imóveis (há também redutor de base)."
+  },
+  {
+   "name": "Redução de 60%",
+   "reduction": 0.6,
+   "keepCredit": true,
+   "legal": "LC 214/2025, arts. 128 a 138 e Anexos II a IX",
+   "who": "Educação, saúde, medicamentos, alimentos do Anexo VII, higiene, produtos agropecuários, cultura, esporte, insumos agro."
+  },
+  {
+   "name": "Redução de 70%",
+   "reduction": 0.7,
+   "keepCredit": true,
+   "legal": "LC 214/2025, art. 261, parágrafo único",
+   "who": "Locação, cessão onerosa e arrendamento de imóveis."
+  },
+  {
+   "name": "Alíquota zero",
+   "reduction": 1.0,
+   "keepCredit": true,
+   "legal": "LC 214/2025, arts. 125 e 143 a 148 (Anexos I, XII a XV)",
+   "who": "Cesta Básica Nacional (Anexo I), hortifrúti e ovos, medicamentos listados, dispositivos médicos e de acessibilidade. Crédito mantido."
+  },
+  {
+   "name": "Isento / não incide",
+   "reduction": 1.0,
+   "keepCredit": false,
+   "legal": "LC 214/2025 (isenções específicas)",
+   "who": "Isenções sem manutenção de crédito (ex.: transporte público coletivo urbano rodoviário e metroviário, art. 157)."
+  }
+ ],
+ "sectors": [
+  {
+   "name": "Comércio varejista",
+   "tipo": "ICMS",
+   "icms": 0.18,
+   "iss": 0,
+   "treatment": "Padrão (sem redução)",
+   "presIrpj": 0.08,
+   "presCsll": 0.12,
+   "note": "Cesta básica, medicamentos e itens com alíquota reduzida: use o Módulo A."
+  },
+  {
+   "name": "Atacado e distribuição",
+   "tipo": "ICMS",
+   "icms": 0.18,
+   "iss": 0,
+   "treatment": "Padrão (sem redução)",
+   "presIrpj": 0.08,
+   "presCsll": 0.12,
+   "note": "Atenção ao ICMS-ST (Módulo C) e a fornecedores do Simples (Módulo B)."
+  },
+  {
+   "name": "Indústria",
+   "tipo": "ICMS",
+   "icms": 0.18,
+   "iss": 0,
+   "treatment": "Padrão (sem redução)",
+   "presIrpj": 0.08,
+   "presCsll": 0.12,
+   "note": "IPI deixa de existir em 2027 (exceto itens específicos e ZFM); informe o IPI médio pago hoje."
+  },
+  {
+   "name": "Serviços em geral",
+   "tipo": "ISS",
+   "icms": 0,
+   "iss": 0.05,
+   "treatment": "Padrão (sem redução)",
+   "presIrpj": 0.32,
+   "presCsll": 0.32,
+   "note": "Setor mais sensível: PIS/Cofins + ISS dão lugar a CBS + IBS com pouco crédito (folha não gera crédito)."
+  },
+  {
+   "name": "Profissionais regulamentados (art. 127)",
+   "tipo": "ISS",
+   "icms": 0,
+   "iss": 0.05,
+   "treatment": "Redução de 30%",
+   "presIrpj": 0.32,
+   "presCsll": 0.32,
+   "note": "Valem as 18 profissões do art. 127; para PJ há 5 requisitos cumulativos."
+  },
+  {
+   "name": "Tecnologia, software e SaaS",
+   "tipo": "ISS",
+   "icms": 0,
+   "iss": 0.03,
+   "treatment": "Padrão (sem redução)",
+   "presIrpj": 0.32,
+   "presCsll": 0.32,
+   "note": "Alíquota padrão; crédito de servidores, licenças e serviços de terceiros."
+  },
+  {
+   "name": "Saúde (clínicas, laboratórios, hospitais)",
+   "tipo": "ISS",
+   "icms": 0,
+   "iss": 0.03,
+   "treatment": "Redução de 60%",
+   "presIrpj": 0.32,
+   "presCsll": 0.32,
+   "note": "Hospitais podem usar presunção de 8%/12% se cumprirem os requisitos; ajuste nas células de setor."
+  },
+  {
+   "name": "Educação (ensino regular e profissionalizante)",
+   "tipo": "ISS",
+   "icms": 0,
+   "iss": 0.03,
+   "treatment": "Redução de 60%",
+   "presIrpj": 0.32,
+   "presCsll": 0.32,
+   "note": "Redução vale para os serviços do Anexo II; cursos livres podem seguir a regra padrão."
+  },
+  {
+   "name": "Agronegócio (produtos in natura e insumos)",
+   "tipo": "ICMS",
+   "icms": 0.12,
+   "iss": 0,
+   "treatment": "Redução de 60%",
+   "presIrpj": 0.08,
+   "presCsll": 0.12,
+   "note": "Hortifrúti e ovos têm alíquota zero (use Módulo A); insumos agropecuários têm 60%."
+  },
+  {
+   "name": "Bares, restaurantes e alimentação",
+   "tipo": "ICMS",
+   "icms": 0.18,
+   "iss": 0,
+   "treatment": "Redução de 40%",
+   "presIrpj": 0.08,
+   "presCsll": 0.12,
+   "note": "Redução de 40% (art. 275); o cliente empresa não toma crédito (art. 276)."
+  },
+  {
+   "name": "Hotelaria, turismo e eventos",
+   "tipo": "ISS",
+   "icms": 0,
+   "iss": 0.03,
+   "treatment": "Redução de 40%",
+   "presIrpj": 0.32,
+   "presCsll": 0.32,
+   "note": "Redução de 40% (arts. 281 e 289); cliente não toma crédito (art. 283)."
+  },
+  {
+   "name": "Construção civil e imobiliário",
+   "tipo": "ISS",
+   "icms": 0,
+   "iss": 0.03,
+   "treatment": "Redução de 50%",
+   "presIrpj": 0.08,
+   "presCsll": 0.12,
+   "note": "Venda de imóveis: 50% (art. 261); locação: 70%. Há redutores de base e regimes opcionais."
+  },
+  {
+   "name": "Transporte de cargas",
+   "tipo": "ICMS",
+   "icms": 0.12,
+   "iss": 0,
+   "treatment": "Padrão (sem redução)",
+   "presIrpj": 0.08,
+   "presCsll": 0.12,
+   "note": "Alíquota padrão; transporte intermunicipal de passageiros tem 40% (art. 286)."
+  }
+ ],
+ "params": {
+  "pcLp": 0.0365,
+  "pcLr": 0.0925,
+  "irpj": 0.15,
+  "adicional": 0.1,
+  "adicionalLimite": 20000.0,
+  "csll": 0.09,
+  "sublimite": 3600000.0,
+  "limitePf": 240000.0,
+  "credServAntes": 0.5,
+  "credServDepois": 1.0,
+  "credIcms": 1.0,
+  "inssMei": 81.05,
+  "fatorSimples": 0.08,
+  "encargos": 0.28,
+  "limiteMei": 81000,
+  "limiteLucroPresumido": 78000000,
+  "limiteSimples": 4800000
+ },
+ "simples": {
+  "I": {
+   "aliq": [
+    4.0,
+    7.3,
+    9.5,
+    10.7,
+    14.3,
+    19.0
+   ],
+   "pd": [
+    0,
+    5940,
+    13860,
+    22500,
+    87300,
+    378000
+   ],
+   "shPisCofins": [
+    15.5,
+    15.5,
+    15.5,
+    15.5,
+    15.5,
+    34.4
+   ],
+   "shIcmsIss": [
+    34.0,
+    34.0,
+    33.5,
+    33.5,
+    33.5,
+    0
+   ]
+  },
+  "II": {
+   "aliq": [
+    4.5,
+    7.8,
+    10.0,
+    11.2,
+    14.7,
+    30.0
+   ],
+   "pd": [
+    0,
+    5940,
+    13860,
+    22500,
+    85500,
+    720000
+   ],
+   "shPisCofins": [
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    14.0,
+    25.5
+   ],
+   "shIcmsIss": [
+    32.0,
+    32.0,
+    32.0,
+    32.0,
+    32.0,
+    0
+   ]
+  },
+  "III": {
+   "aliq": [
+    6.0,
+    11.2,
+    13.5,
+    16.0,
+    21.0,
+    33.0
+   ],
+   "pd": [
+    0,
+    9360,
+    17640,
+    35640,
+    125640,
+    648000
+   ],
+   "shPisCofins": [
+    15.6,
+    17.1,
+    16.6,
+    16.6,
+    15.6,
+    19.5
+   ],
+   "shIcmsIss": [
+    33.5,
+    32.0,
+    32.5,
+    32.5,
+    33.5,
+    0
+   ]
+  },
+  "IV": {
+   "aliq": [
+    4.5,
+    9.0,
+    10.2,
+    14.0,
+    22.0,
+    33.0
+   ],
+   "pd": [
+    0,
+    8100,
+    12420,
+    39780,
+    183780,
+    828000
+   ],
+   "shPisCofins": [
+    21.5,
+    25.0,
+    24.0,
+    23.0,
+    23.0,
+    25.0
+   ],
+   "shIcmsIss": [
+    44.5,
+    40.0,
+    40.0,
+    40.0,
+    39.0,
+    0
+   ]
+  },
+  "V": {
+   "aliq": [
+    15.5,
+    18.0,
+    19.5,
+    20.5,
+    23.0,
+    30.5
+   ],
+   "pd": [
+    0,
+    4500,
+    9900,
+    17100,
+    62100,
+    540000
+   ],
+   "shPisCofins": [
+    17.15,
+    17.15,
+    18.15,
+    19.15,
+    17.15,
+    20.0
+   ],
+   "shIcmsIss": [
+    14.0,
+    17.0,
+    19.0,
+    21.0,
+    23.5,
+    0
+   ]
+  }
+ },
+ "faixasInf": [
+  0.0,
+  180000.01,
+  360000.01,
+  720000.01,
+  1800000.01,
+  3600000.01
+ ],
+ "faixasSup": [
+  180000.0,
+  360000.0,
+  720000.0,
+  1800000.0,
+  3600000.0,
+  4800000.0
+ ],
+ "mei": {
+  "HOJE": {
+   "icms": 1.0,
+   "iss": 5.0,
+   "cbs": 0.0,
+   "ibs": 0.0
+  },
+  "2026": {
+   "icms": 1.0,
+   "iss": 5.0,
+   "cbs": 0.0,
+   "ibs": 0.0
+  },
+  "2027": {
+   "icms": 1.0,
+   "iss": 5.0,
+   "cbs": 0.994,
+   "ibs": 0.006
+  },
+  "2028": {
+   "icms": 1.0,
+   "iss": 5.0,
+   "cbs": 0.994,
+   "ibs": 0.006
+  },
+  "2029": {
+   "icms": 0.9,
+   "iss": 4.5,
+   "cbs": 1.0,
+   "ibs": 0.2
+  },
+  "2030": {
+   "icms": 0.8,
+   "iss": 4.0,
+   "cbs": 1.0,
+   "ibs": 0.4
+  },
+  "2031": {
+   "icms": 0.7,
+   "iss": 3.5,
+   "cbs": 1.0,
+   "ibs": 0.6
+  },
+  "2032": {
+   "icms": 0.6,
+   "iss": 3.0,
+   "cbs": 1.0,
+   "ibs": 0.8
+  },
+  "2033": {
+   "icms": 0.0,
+   "iss": 0.0,
+   "cbs": 1.0,
+   "ibs": 2.0
+  }
+ },
+ "groups": [
+  {
+   "name": "Cesta Básica Nacional de Alimentos",
+   "examples": "Arroz, feijão, leite, café, açúcar, carnes, óleos, farinhas, pão francês e demais itens do Anexo I",
+   "treatment": "Alíquota zero",
+   "legal": "LC 214/2025, art. 125 e Anexo I",
+   "proof": "NCM idêntico ao do Anexo I",
+   "alert": "A lista é fechada por NCM: produto parecido fora do Anexo I pode ficar em 60% ou no padrão.",
+   "review": false
+  },
+  {
+   "name": "Hortícolas, frutas e ovos",
+   "examples": "Frutas frescas, legumes, verduras, ovos (itens do Anexo XV)",
+   "treatment": "Alíquota zero",
+   "legal": "LC 214/2025, art. 148 e Anexo XV",
+   "proof": "NCM do Anexo XV; produto in natura",
+   "alert": "Produto processado ou industrializado sai do benefício.",
+   "review": false
+  },
+  {
+   "name": "Medicamentos de linhas de cuidado e PFPB",
+   "examples": "Doenças raras, oncológicos, diabetes, HIV/Aids, vacinas e soros, programa Farmácia Popular",
+   "treatment": "Alíquota zero",
+   "legal": "LC 214/2025, art. 146 e Anexo XIV",
+   "proof": "Registro na Anvisa e presença na lista",
+   "alert": "A lista depende de cada medicamento; confira o item exato.",
+   "review": true
+  },
+  {
+   "name": "Dispositivos médicos (lista de alíquota zero)",
+   "examples": "Dispositivos médicos relacionados no Anexo XII",
+   "treatment": "Alíquota zero",
+   "legal": "LC 214/2025, art. 144 e Anexo XII",
+   "proof": "Registro/notificação na Anvisa",
+   "alert": "Só os itens listados; os demais podem estar em 60%.",
+   "review": true
+  },
+  {
+   "name": "Dispositivos de acessibilidade (lista de alíquota zero)",
+   "examples": "Aparelhos auditivos, cadeiras de rodas e outros do Anexo XIII",
+   "treatment": "Alíquota zero",
+   "legal": "LC 214/2025, art. 145 e Anexo XIII",
+   "proof": "Requisitos de norma de órgão competente",
+   "alert": "Exige atender às normas do órgão competente.",
+   "review": true
+  },
+  {
+   "name": "Produtos de cuidados básicos à saúde menstrual",
+   "examples": "Absorventes e itens similares",
+   "treatment": "Alíquota zero",
+   "legal": "LC 214/2025, art. 147",
+   "proof": "NCM do produto",
+   "alert": "Confira o NCM no anexo respectivo.",
+   "review": true
+  },
+  {
+   "name": "Exportação de bens e serviços",
+   "examples": "Vendas para o exterior",
+   "treatment": "Alíquota zero",
+   "legal": "LC 214/2025 (imunidade nas exportações)",
+   "proof": "Documentos de exportação",
+   "alert": "Imune, com manutenção dos créditos das etapas anteriores.",
+   "review": true
+  },
+  {
+   "name": "Serviços de saúde",
+   "examples": "Consultas, exames, hospitais, laboratórios, clínicas",
+   "treatment": "Redução de 60%",
+   "legal": "LC 214/2025, art. 130 e Anexo III",
+   "proof": "Serviço do Anexo III",
+   "alert": "Planos de saúde seguem regime específico; cosméticos e estética pura podem ficar fora.",
+   "review": true
+  },
+  {
+   "name": "Serviços de educação",
+   "examples": "Ensino infantil, fundamental, médio, superior e profissionalizante",
+   "treatment": "Redução de 60%",
+   "legal": "LC 214/2025, art. 129 e Anexo II",
+   "proof": "Serviço do Anexo II",
+   "alert": "Cursos livres e atividades recreativas podem não se enquadrar.",
+   "review": true
+  },
+  {
+   "name": "Medicamentos em geral",
+   "examples": "Medicamentos registrados na Anvisa, inclusive manipulados",
+   "treatment": "Redução de 60%",
+   "legal": "LC 214/2025, art. 133",
+   "proof": "Registro na Anvisa",
+   "alert": "Os de alíquota zero ficam no grupo próprio.",
+   "review": true
+  },
+  {
+   "name": "Dispositivos médicos (60%)",
+   "examples": "Cateteres, marca-passos, grampos cirúrgicos, aparelhos de hemodiálise",
+   "treatment": "Redução de 60%",
+   "legal": "LC 214/2025, art. 131 e Anexo IV",
+   "proof": "Registro/notificação na Anvisa",
+   "alert": "Confira o NCM no Anexo IV.",
+   "review": true
+  },
+  {
+   "name": "Dispositivos de acessibilidade (60%)",
+   "examples": "Itens do Anexo V",
+   "treatment": "Redução de 60%",
+   "legal": "LC 214/2025, art. 132 e Anexo V",
+   "proof": "Requisitos de norma competente",
+   "alert": "Confira o NCM no Anexo V.",
+   "review": true
+  },
+  {
+   "name": "Alimentos para consumo humano (Anexo VII)",
+   "examples": "Alimentos relacionados no Anexo VII",
+   "treatment": "Redução de 60%",
+   "legal": "LC 214/2025, art. 135 e Anexo VII",
+   "proof": "NCM do Anexo VII",
+   "alert": "Itens fora da lista seguem o padrão; sujeitos ao Imposto Seletivo (bebidas açucaradas, alcoólicas) não entram.",
+   "review": true
+  },
+  {
+   "name": "Higiene pessoal e limpeza (baixa renda)",
+   "examples": "Itens do Anexo VIII",
+   "treatment": "Redução de 60%",
+   "legal": "LC 214/2025, art. 136 e Anexo VIII",
+   "proof": "NCM do Anexo VIII",
+   "alert": "Só os itens da lista.",
+   "review": true
+  },
+  {
+   "name": "Produtos agropecuários e extrativistas in natura",
+   "examples": "Produtos agropecuários, aquícolas, pesqueiros e florestais in natura",
+   "treatment": "Redução de 60%",
+   "legal": "LC 214/2025, art. 137",
+   "proof": "Produto in natura",
+   "alert": "Hortifrúti e ovos têm alíquota zero (grupo próprio).",
+   "review": true
+  },
+  {
+   "name": "Insumos agropecuários e aquícolas",
+   "examples": "Sementes, fertilizantes, defensivos e itens do Anexo IX",
+   "treatment": "Redução de 60%",
+   "legal": "LC 214/2025, art. 138 e Anexo IX",
+   "proof": "NCM do Anexo IX",
+   "alert": "Há diferimento em hipóteses específicas.",
+   "review": true
+  },
+  {
+   "name": "Produções artísticas, culturais e jornalísticas nacionais",
+   "examples": "Espetáculos, produção audiovisual, jornalismo nacional",
+   "treatment": "Redução de 60%",
+   "legal": "LC 214/2025, Seção XI do Capítulo de reduções de 60%",
+   "proof": "Natureza e origem nacional da produção",
+   "alert": "Exigências específicas por tipo de produção.",
+   "review": true
+  },
+  {
+   "name": "Profissionais intelectuais regulamentados (18 profissões)",
+   "examples": "Advocacia, contabilidade, engenharia, arquitetura, medicina veterinária etc.",
+   "treatment": "Redução de 30%",
+   "legal": "LC 214/2025, art. 127",
+   "proof": "Registro no conselho; requisitos se for PJ",
+   "alert": "Rol taxativo; para pessoa jurídica há requisitos cumulativos.",
+   "review": true
+  },
+  {
+   "name": "Bares e restaurantes",
+   "examples": "Refeições e bebidas servidas ao consumidor",
+   "treatment": "Redução de 40%",
+   "legal": "LC 214/2025, arts. 273 a 275",
+   "proof": "Atividade (CNAE/NBS) compatível",
+   "alert": "O cliente empresa não toma crédito (art. 276); bebidas alcoólicas têm tratamento próprio.",
+   "review": true
+  },
+  {
+   "name": "Hotelaria, parques e agências de turismo",
+   "examples": "Hotéis, pousadas, parques temáticos, agências",
+   "treatment": "Redução de 40%",
+   "legal": "LC 214/2025, arts. 281 e 289",
+   "proof": "Atividade compatível",
+   "alert": "O cliente empresa não toma crédito (art. 283).",
+   "review": true
+  },
+  {
+   "name": "Transporte coletivo de passageiros",
+   "examples": "Rodoviário intermunicipal e interestadual, ferroviário e aquaviário",
+   "treatment": "Redução de 40%",
+   "legal": "LC 214/2025, art. 286",
+   "proof": "Modalidade do serviço",
+   "alert": "O transporte público coletivo urbano pode ter isenção (art. 157).",
+   "review": true
+  },
+  {
+   "name": "Venda de bens imóveis",
+   "examples": "Incorporação, venda de imóveis",
+   "treatment": "Redução de 50%",
+   "legal": "LC 214/2025, art. 261",
+   "proof": "Natureza da operação",
+   "alert": "Há redutor de base e regime opcional; consulte o contador.",
+   "review": true
+  },
+  {
+   "name": "Locação e arrendamento de imóveis",
+   "examples": "Aluguel e cessão onerosa",
+   "treatment": "Redução de 70%",
+   "legal": "LC 214/2025, art. 261, parágrafo único",
+   "proof": "Contrato de locação",
+   "alert": "Pessoa física abaixo do limite não é contribuinte.",
+   "review": true
+  },
+  {
+   "name": "Isenções específicas sem crédito",
+   "examples": "Transporte público coletivo urbano e outras isenções pontuais",
+   "treatment": "Isento / não incide",
+   "legal": "LC 214/2025 (isenções específicas, ex.: art. 157)",
+   "proof": "Hipótese legal exata",
+   "alert": "Isento sem manutenção de crédito: o crédito das compras é estornado.",
+   "review": true
+  },
+  {
+   "name": "Regimes específicos — financeiro, seguros, planos de saúde, combustíveis, cooperativas, SAF",
+   "examples": "Bancos, seguradoras, planos de saúde, distribuição de combustíveis, cooperativas, sociedades anônimas do futebol",
+   "treatment": "Padrão (sem redução)",
+   "legal": "LC 214/2025 (regimes específicos)",
+   "proof": "Análise caso a caso",
+   "alert": "Base de cálculo e alíquota próprias: esta planilha usa o padrão apenas como aproximação.",
+   "review": true
+  },
+  {
+   "name": "Demais bens e serviços (alíquota padrão)",
+   "examples": "Tudo que não estiver nos grupos acima",
+   "treatment": "Padrão (sem redução)",
+   "legal": "LC 214/2025, arts. 18 e 19",
+   "proof": "—",
+   "alert": "Confirme o NCM/NBS antes de concluir que não há benefício.",
+   "review": false
+  }
+ ],
+ "regimes": [
+  "MEI",
+  "Simples Nacional",
+  "Lucro Presumido",
+  "Lucro Real",
+  "Autônomo (Pessoa Física)"
+ ],
+ "anexos": [
+  "I",
+  "II",
+  "III",
+  "IV",
+  "V"
+ ],
+ "opcoesSimples": [
+  "Dentro do DAS",
+  "Regime regular (híbrido)"
+ ],
+ "tiposMei": [
+  "Comércio/Indústria",
+  "Serviços",
+  "Comércio e serviços"
+ ]
+}

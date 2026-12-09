@@ -1,0 +1,408 @@
+{
+ "areas": [
+  "1. Diagnóstico e governança",
+  "2. Cadastros e classificação fiscal",
+  "3. Notas fiscais e sistemas",
+  "4. Compras e créditos",
+  "5. Preços, contratos e vendas",
+  "6. Caixa e split payment",
+  "7. Contabilidade e apuração",
+  "8. Equipe e rotina",
+  "9. Simples Nacional e MEI"
+ ],
+ "status": [
+  "Não iniciado",
+  "Em andamento",
+  "Concluído",
+  "Não se aplica"
+ ],
+ "when": [
+  "Dez/2026",
+  "Jan/2027",
+  "1º tri/2027",
+  "1º sem/2027",
+  "2º sem/2027",
+  "2028 em diante",
+  "Contínuo"
+ ],
+ "items": [
+  {
+   "id": 1,
+   "area": 0,
+   "action": "Definir quem é o responsável interno (ou o contador) pelo projeto da reforma",
+   "why": "Sem dono, os prazos passam e as decisões ficam soltas.",
+   "when": "Dez/2026"
+  },
+  {
+   "id": 2,
+   "area": 0,
+   "action": "Confirmar seu regime em 2027 (MEI, Simples, Presumido ou Real) e se faz sentido mudar",
+   "why": "O regime define se você paga IBS/CBS por dentro do DAS ou no regime regular, com crédito.",
+   "when": "Dez/2026"
+  },
+  {
+   "id": 3,
+   "area": 0,
+   "action": "Rodar a Calculadora com receita, compras e despesas dos últimos 12 meses",
+   "why": "Mostra o antes × depois de 2026 a 2033 e quanto da sua carga depende de crédito.",
+   "when": "Dez/2026"
+  },
+  {
+   "id": 4,
+   "area": 0,
+   "action": "Listar produtos e serviços por tratamento: padrão, reduzido, alíquota zero ou isento",
+   "why": "Cada tratamento muda preço, crédito e emissão da nota.",
+   "when": "Jan/2027"
+  },
+  {
+   "id": 5,
+   "area": 0,
+   "action": "Levantar contratos com vigência além de 2026 e cláusulas de reajuste de tributos",
+   "why": "Contratos longos sem cláusula de reequilíbrio absorvem o impacto sozinhos.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 6,
+   "area": 0,
+   "action": "Montar o calendário interno 2026–2033 e revisar a cada atualização de parâmetros",
+   "why": "A transição é gradual: cada ano muda ICMS/ISS e IBS.",
+   "when": "Contínuo"
+  },
+  {
+   "id": 7,
+   "area": 1,
+   "action": "Revisar o NCM de todos os produtos vendidos e comprados",
+   "why": "O NCM decide se o item tem redução, alíquota zero ou nenhuma.",
+   "when": "Jan/2027"
+  },
+  {
+   "id": 8,
+   "area": 1,
+   "action": "Revisar o NBS e o código de serviço (LC 116) de cada serviço",
+   "why": "Serviços são enquadrados pelo NBS; erro aqui leva a alíquota errada.",
+   "when": "Jan/2027"
+  },
+  {
+   "id": 9,
+   "area": 1,
+   "action": "Atribuir CST IBS/CBS e cClassTrib por item, conforme a tabela oficial (Informe Técnico 2025.002)",
+   "why": "Os dois códigos são obrigatórios por item na NF-e e na NFS-e.",
+   "when": "Jan/2027"
+  },
+  {
+   "id": 10,
+   "area": 1,
+   "action": "Guardar a prova do enquadramento (registro na Anvisa, requisitos da profissão, laudos)",
+   "why": "Benefícios exigem requisitos; sem prova, o fisco pode glosar.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 11,
+   "area": 1,
+   "action": "Identificar itens sujeitos ao Imposto Seletivo (a partir de 2027)",
+   "why": "O IS incide sobre bens e serviços prejudiciais à saúde e ao meio ambiente.",
+   "when": "Jan/2027"
+  },
+  {
+   "id": 12,
+   "area": 1,
+   "action": "Identificar produtos com ICMS-ST e planejar a transição",
+   "why": "A substituição tributária deixa de existir com o novo modelo.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 13,
+   "area": 1,
+   "action": "Cadastrar UF e município de origem e destino das operações",
+   "why": "O IBS é cobrado no destino; cadastros incompletos geram erro de cálculo.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 14,
+   "area": 2,
+   "action": "Perguntar ao fornecedor do ERP/emissor qual versão traz o grupo IBSCBS e a data de entrega",
+   "why": "Sem o grupo IBSCBS a nota não cumpre as obrigações acessórias do período.",
+   "when": "Dez/2026"
+  },
+  {
+   "id": 15,
+   "area": 2,
+   "action": "Destacar CBS 0,9% e IBS 0,1% nas notas de 2026 (ano-teste)",
+   "why": "Quem cumpre as obrigações acessórias fica dispensado de recolher o valor-teste, compensado com PIS/Cofins.",
+   "when": "Dez/2026"
+  },
+  {
+   "id": 16,
+   "area": 2,
+   "action": "Testar a emissão em homologação com os novos campos",
+   "why": "Descobrir rejeições antes que a regra de rejeição seja ativada.",
+   "when": "Jan/2027"
+  },
+  {
+   "id": 17,
+   "area": 2,
+   "action": "Confirmar se o seu município já usa a NFS-e de padrão nacional",
+   "why": "A NFS-e nacional carrega os novos campos de IBS e CBS.",
+   "when": "Jan/2027"
+  },
+  {
+   "id": 18,
+   "area": 2,
+   "action": "Revisar no ERP as regras de cálculo 'por fora' (IBS/CBS fora da base)",
+   "why": "O imposto não integra a própria base; cálculo 'por dentro' distorce preço e margem.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 19,
+   "area": 2,
+   "action": "Adequar o PDV e a NFC-e (varejo)",
+   "why": "O cupom também precisa dos campos novos.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 20,
+   "area": 2,
+   "action": "Acompanhar novas obrigações acessórias e leiautes (SPED, Comitê Gestor)",
+   "why": "Normas continuam sendo publicadas; o prazo de ajuste é curto.",
+   "when": "Contínuo"
+  },
+  {
+   "id": 21,
+   "area": 2,
+   "action": "Definir plano de contingência para falha de emissão",
+   "why": "Parada de emissão trava o faturamento.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 22,
+   "area": 3,
+   "action": "Classificar fornecedores: regime regular, Simples (DAS ou regular), MEI ou informal",
+   "why": "O crédito que você toma depende do regime de quem vende.",
+   "when": "Jan/2027"
+  },
+  {
+   "id": 23,
+   "area": 3,
+   "action": "Perguntar aos fornecedores do Simples se vão optar pelo regime regular de IBS/CBS",
+   "why": "Quem opta pelo regular gera crédito cheio para você.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 24,
+   "area": 3,
+   "action": "Reavaliar compras de fornecedores que não geram crédito (preço × crédito perdido)",
+   "why": "Um desconto pequeno pode custar mais que o crédito que você deixa de tomar.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 25,
+   "area": 3,
+   "action": "Mapear despesas com direito a crédito: aluguel, energia, frete, TI, marketing, terceiros",
+   "why": "Serviços passam a gerar crédito integral; folha não gera.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 26,
+   "area": 3,
+   "action": "Definir tratamento de bens de uso/consumo pessoal e do ativo imobilizado",
+   "why": "Uso e consumo pessoal não geram crédito; bens de capital têm regras próprias.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 27,
+   "area": 3,
+   "action": "Criar rotina de conferência das notas de entrada (campos IBS/CBS)",
+   "why": "Crédito só vale com documento correto.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 28,
+   "area": 4,
+   "action": "Recalcular o preço de venda no cálculo 'por fora'",
+   "why": "O mesmo preço bruto pode reduzir sua margem ou sua carga, conforme o regime.",
+   "when": "Jan/2027"
+  },
+  {
+   "id": 29,
+   "area": 4,
+   "action": "Decidir quanto do tributo será repassado e renegociar tabelas de preço",
+   "why": "Cliente empresa recebe crédito; cliente final não.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 30,
+   "area": 4,
+   "action": "Revisar modelos de proposta e orçamento (destaque de tributos)",
+   "why": "O destaque na proposta evita surpresa na nota.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 31,
+   "area": 4,
+   "action": "Incluir cláusula de reequilíbrio tributário nos contratos recorrentes",
+   "why": "Protege a margem quando a alíquota mudar na transição.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 32,
+   "area": 4,
+   "action": "Avaliar o efeito sobre clientes do Simples, MEI e consumidor final (sem crédito)",
+   "why": "Para eles, o tributo é custo; sua competitividade muda.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 33,
+   "area": 4,
+   "action": "Revisar a margem por produto e serviço (use o Comparador)",
+   "why": "Os maiores impactos costumam estar em poucos itens.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 34,
+   "area": 4,
+   "action": "Atualizar condições com marketplaces, representantes e comissionados",
+   "why": "Comissões calculadas sobre base com tributos precisam ser reescritas.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 35,
+   "area": 5,
+   "action": "Estimar o efeito do split payment no capital de giro (Simulador de Split Payment)",
+   "why": "Quando o split valer (sem data oficial; previsão da Receita: 2028), o tributo será retido na liquidação do pagamento, antes do recolhimento tradicional.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 36,
+   "area": 5,
+   "action": "Conversar com adquirente e banco sobre prazos de liquidação e retenção",
+   "why": "O prazo de recebimento muda o impacto no caixa.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 37,
+   "area": 5,
+   "action": "Ajustar a conciliação financeira: valor líquido recebido × tributo retido",
+   "why": "Sem ajuste, o contas a receber não fecha com o extrato.",
+   "when": "2º sem/2027"
+  },
+  {
+   "id": 38,
+   "area": 5,
+   "action": "Revisar linhas de capital de giro e custo financeiro",
+   "why": "Menos caixa disponível pode exigir crédito.",
+   "when": "2º sem/2027"
+  },
+  {
+   "id": 39,
+   "area": 5,
+   "action": "Projetar o fluxo de caixa 2027–2028 em cenário otimista e conservador",
+   "why": "O split obrigatório não tem data oficial; a Receita trabalha com 2028. Planeje o caixa com e sem ele.",
+   "when": "2º sem/2027"
+  },
+  {
+   "id": 40,
+   "area": 6,
+   "action": "Alinhar com o contador a rotina de apuração mensal de IBS/CBS (débito × crédito)",
+   "why": "A apuração deixa de ser por tributo isolado e passa a ser por saldo.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 41,
+   "area": 6,
+   "action": "Ajustar o plano de contas para novos tributos e saldos credores",
+   "why": "Registro correto evita retrabalho nas demonstrações.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 42,
+   "area": 6,
+   "action": "Entender como tratar saldo credor (ressarcimento e compensação)",
+   "why": "Exportadores e empresas com muito crédito dependem disso para o caixa.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 43,
+   "area": 6,
+   "action": "Rever provisões e passivos de PIS, Cofins, ICMS e ISS que continuam até a extinção",
+   "why": "Obrigações antigas não somem com a reforma.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 44,
+   "area": 6,
+   "action": "Verificar a transição de saldos credores acumulados de ICMS",
+   "why": "Há regras próprias de aproveitamento dos saldos.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 45,
+   "area": 6,
+   "action": "Reavaliar o regime de IRPJ/CSLL (Presumido × Real) com o novo cenário",
+   "why": "IRPJ/CSLL não mudam, mas o regime pode compensar mudança de carga.",
+   "when": "2º sem/2027"
+  },
+  {
+   "id": 46,
+   "area": 7,
+   "action": "Treinar financeiro, fiscal, comercial e atendimento sobre as mudanças",
+   "why": "Todas as áreas tocam em preço, nota ou caixa.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 47,
+   "area": 7,
+   "action": "Definir uma fonte oficial para acompanhar atualizações (Receita, CGIBS, contador)",
+   "why": "As normas ainda estão sendo editadas.",
+   "when": "Contínuo"
+  },
+  {
+   "id": 48,
+   "area": 7,
+   "action": "Comunicar clientes e fornecedores sobre mudanças em nota, preço e prazos",
+   "why": "Evita atrito comercial e erro de cadastro.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 49,
+   "area": 7,
+   "action": "Agendar revisão trimestral deste checklist e dos parâmetros da Calculadora",
+   "why": "A alíquota de referência e as regras seguem mudando.",
+   "when": "Contínuo"
+  },
+  {
+   "id": 50,
+   "area": 8,
+   "action": "Conferir seu sublimite do Simples (R$ 3,6 milhões) e sua RBT12",
+   "why": "Acima do sublimite, IBS/CBS são recolhidos fora do DAS.",
+   "when": "Jan/2027"
+  },
+  {
+   "id": 51,
+   "area": 8,
+   "action": "Rever a opção pelo regime regular de IBS/CBS no Simples (cancelável até 20/12/2026; nova janela em março/2027)",
+   "why": "A escolha do 1º semestre venceu em 30/10; a janela de cancelamento (03/11 a 20/12) vem depois da definição da CBS. Compensa quando seus clientes são empresas e valorizam crédito.",
+   "when": "Dez/2026"
+  },
+  {
+   "id": 52,
+   "area": 8,
+   "action": "MEI: orientar clientes empresa sobre o crédito limitado que recebem de você",
+   "why": "O MEI recolhe valor fixo; o cliente tem pouco crédito.",
+   "when": "1º sem/2027"
+  },
+  {
+   "id": 53,
+   "area": 8,
+   "action": "Reavaliar Anexo e Fator R (folha ÷ receita ≥ 28%)",
+   "why": "O Anexo muda a alíquota e a partilha dos tributos no DAS.",
+   "when": "1º tri/2027"
+  },
+  {
+   "id": 54,
+   "area": 8,
+   "action": "Simular o Simples × Presumido × Real no novo cenário (Simulador de Planejamento)",
+   "why": "O regime ideal pode mudar com crédito e transição.",
+   "when": "1º sem/2027"
+  }
+ ]
+}
