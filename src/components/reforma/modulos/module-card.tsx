@@ -65,15 +65,13 @@ export interface KitCardProps {
   nome: string;
   promessa: string;
   liberado: boolean;
-  /** Rota interna para abrir o item liberado. */
-  to: "/calculadora" | "/modulos";
   /** Texto do preço do produto que libera o item ("R$ 26", "Combo PRO, R$ 37"). */
   preco: string | null;
   checkout: string;
 }
 
 /** Cartão de um item do kit: aberto (link) ou bloqueado (cadeado, promessa, preço e compra). */
-export function KitCard({ id, nome, promessa, liberado, to, preco, checkout }: KitCardProps) {
+export function KitCard({ id, nome, promessa, liberado, preco, checkout }: KitCardProps) {
   const Icone = iconesDosModulos[id];
   const linkCompra = linkSeguro(checkout);
   return (
@@ -97,9 +95,16 @@ export function KitCard({ id, nome, promessa, liberado, to, preco, checkout }: K
       <div className="kit-card-actions">
         {liberado ? (
           <Button asChild size="sm" variant="outline">
-            <Link to={to}>
-              Abrir <ArrowRight aria-hidden="true" />
-            </Link>
+            {id === "calculadora" ? (
+              <Link to="/calculadora">
+                Abrir <ArrowRight aria-hidden="true" />
+              </Link>
+            ) : (
+              <Link to="/modulos/$modulo" params={{ modulo: id }}>
+                Abrir <ArrowRight aria-hidden="true" />
+                <span className="sr-only"> {nome}</span>
+              </Link>
+            )}
           </Button>
         ) : (
           <>

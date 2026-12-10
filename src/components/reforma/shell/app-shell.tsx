@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useAccess } from "@/components/reforma/acesso/access-provider";
 import { AccessScreen, Brand } from "@/components/reforma/acesso/access-screen";
+import { modulos } from "@/config/products";
 import { rotuloVersao } from "@/lib/reforma/versao";
 const navigation = [
   { to: "/", label: "Início", icon: Home, principal: true },
@@ -26,6 +27,22 @@ const navigation = [
 ] as const;
 const principais = navigation.filter((item) => item.principal);
 const secundarios = navigation.filter((item) => !item.principal);
+
+/** "page" na própria página; "true" na seção (ex.: Módulos quando a tela é /modulos/split). */
+function atual(pathname: string, to: string): "page" | "true" | undefined {
+  if (pathname === to) return "page";
+  if (to !== "/" && pathname.startsWith(`${to}/`)) return "true";
+  return undefined;
+}
+
+function tituloDa(pathname: string): { secao: string | null; titulo: string } {
+  const item = navigation.find((n) => atual(pathname, n.to));
+  if (!item) return { secao: null, titulo: "Reforma Fácil" };
+  if (pathname === item.to) return { secao: null, titulo: item.label };
+  const id = pathname.slice(item.to.length + 1);
+  const modulo = modulos.find((m) => m.id === id);
+  return { secao: item.label, titulo: modulo?.nome ?? "Página não encontrada" };
+}
 export function AppShell({ children }: { children: ReactNode }) {
   const { ready, products, storageWarning, versao, versoesNovas, temVitalicio } = useAccess();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -37,7 +54,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     );
   if (!products.length || !versao) return <AccessScreen />;
   const temNovidade = versoesNovas.length > 0 && !temVitalicio;
-  const title = navigation.find((item) => item.to === pathname)?.label ?? "Reforma Fácil";
+  const { secao, titulo } = tituloDa(pathname);
   return (
     <div className="app-layout">
       <aside className="sidebar">
@@ -50,12 +67,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               key={to}
               to={to}
-              className={`nav-item ${pathname === to ? "is-active" : ""}`}
-              aria-current={pathname === to ? "page" : undefined}
+              className={`nav-item ${atual(pathname, to) ? "is-active" : ""}`}
+              aria-current={atual(pathname, to)}
             >
               <Icon size={19} aria-hidden="true" />
               <span>{label}</span>
-              {pathname === to && <span className="nav-dot" aria-hidden="true" />}
+              {atual(pathname, to) && <span className="nav-dot" aria-hidden="true" />}
             </Link>
           ))}
         </nav>
@@ -77,7 +94,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="app-main">
         <header className="app-header">
           <div className="desktop-breadcrumb">
-            Reforma Fácil <span>/</span> <strong>{title}</strong>
+            Reforma Fácil <span>/</span>{" "}
+            {secao && (
+              <>
+                {secao} <span>/</span>{" "}
+              </>
+            )}
+            <strong>{titulo}</strong>
           </div>
           <div className="mobile-brand">
             <Brand compact />
@@ -102,8 +125,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link
             key={to}
             to={to}
-            className={pathname === to ? "is-active" : ""}
-            aria-current={pathname === to ? "page" : undefined}
+            className={atual(pathname, to) ? "is-active" : ""}
+            aria-current={atual(pathname, to)}
           >
             <Icon size={20} aria-hidden="true" />
             <span>{label}</span>
