@@ -30,7 +30,7 @@ import { TabelaAnual } from "./tabela-anual";
 
 const ID_TABELA = "calc-tabela-anual";
 
-export function Calculator() {
+export function Calculator({ abrirAjustes = false }: { abrirAjustes?: boolean }) {
   const { products } = useAccess();
   if (!canUseCore(products))
     return (
@@ -45,10 +45,10 @@ export function Calculator() {
         </div>
       </>
     );
-  return <CalculadoraLiberada />;
+  return <CalculadoraLiberada abrirAjustes={abrirAjustes} />;
 }
 
-function CalculadoraLiberada() {
+function CalculadoraLiberada({ abrirAjustes }: { abrirAjustes: boolean }) {
   const {
     value: estado,
     setValue: setEstado,
@@ -134,6 +134,7 @@ function CalculadoraLiberada() {
             data={data}
             tratamentoDoSetor={setor?.treatment ?? data.treatments[0]?.name ?? ""}
             campos={campos}
+            abertoInicial={abrirAjustes}
           />
 
           {erroStorage && (
