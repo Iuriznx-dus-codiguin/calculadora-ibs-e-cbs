@@ -12,8 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { AccessProvider } from "@/components/reforma/access-provider";
-import { AppShell } from "@/components/reforma/app-shell";
+import { AccessProvider } from "@/components/reforma/acesso/access-provider";
+import { AppShell } from "@/components/reforma/shell/app-shell";
 import { Button } from "@/components/ui/button";
 
 function NotFoundComponent() {

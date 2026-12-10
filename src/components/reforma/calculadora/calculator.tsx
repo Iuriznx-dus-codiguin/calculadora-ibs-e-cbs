@@ -16,8 +16,8 @@ import { type CalcInput, type Ano } from "@/lib/reforma/engine";
 import { brl, percent, educationalNotice } from "@/lib/reforma/format";
 import { readSaved, writeSaved } from "@/lib/reforma/storage";
 import { canUseCore } from "@/config/products";
-import { useAccess } from "./access-provider";
-import { AccessForm } from "./access-screen";
+import { useAccess } from "@/components/reforma/acesso/access-provider";
+import { AccessForm } from "@/components/reforma/acesso/access-screen";
 const initial: CalcInput = {
   regime: "Lucro Presumido",
   setor: "Serviços em geral",

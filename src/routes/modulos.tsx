@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Modules } from "@/components/reforma/modules";
+import { Modules } from "@/components/reforma/modulos/modules";
 export const Route = createFileRoute("/modulos")({
   head: () => ({
     meta: [

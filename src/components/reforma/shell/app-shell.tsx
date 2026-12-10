@@ -10,8 +10,8 @@ import {
   ShieldCheck,
   LoaderCircle,
 } from "lucide-react";
-import { useAccess } from "./access-provider";
-import { AccessScreen, Brand } from "./access-screen";
+import { useAccess } from "@/components/reforma/acesso/access-provider";
+import { AccessScreen, Brand } from "@/components/reforma/acesso/access-screen";
 const navigation = [
   { to: "/", label: "Início", icon: Home },
   { to: "/calculadora", label: "Calculadora", icon: Calculator },

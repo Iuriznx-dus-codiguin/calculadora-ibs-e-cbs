@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/reforma/placeholder-page";
+import { PlaceholderPage } from "@/components/reforma/comum/placeholder-page";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [

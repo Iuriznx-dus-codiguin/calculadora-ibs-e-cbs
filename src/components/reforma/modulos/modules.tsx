@@ -9,8 +9,8 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { canUseModule, products as productConfig, type ModuleId } from "@/config/products";
-import { useAccess } from "./access-provider";
-import { AccessForm } from "./access-screen";
+import { useAccess } from "@/components/reforma/acesso/access-provider";
+import { AccessForm } from "@/components/reforma/acesso/access-screen";
 import { Button } from "@/components/ui/button";
 const modules = [
   { id: "split", name: "Split payment", icon: Split },
