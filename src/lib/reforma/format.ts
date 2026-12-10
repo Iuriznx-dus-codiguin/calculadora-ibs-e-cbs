@@ -37,6 +37,10 @@ export const numero = (value: number, casas = 0) =>
     maximumFractionDigits: casas,
   }).format(value);
 
+/** Até `casas` decimais, sem zeros à direita: 40 → "40"; 12,5 → "12,5". */
+export const numeroAte = (value: number, casas = 2) =>
+  new Intl.NumberFormat("pt-BR", { maximumFractionDigits: casas }).format(value);
+
 /** "+" para positivos (o Intl já coloca "-" nos negativos). */
 export const sinal = (value: number) => (semZeroNegativo(value) > 0 ? "+" : "");
 
