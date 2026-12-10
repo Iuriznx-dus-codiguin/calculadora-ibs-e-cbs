@@ -64,6 +64,3 @@ export function lerNumero(texto: string): number | null {
   else valor = Number(limpo);
   return Number.isFinite(valor) ? valor : null;
 }
-
-/** @deprecated Substituído por avisoEducativo(data); sai junto com a Calculadora antiga. */
-export const educationalNotice = avisoEducativo("09/12/2026");
