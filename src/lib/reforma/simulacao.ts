@@ -90,9 +90,12 @@ export const FORNECEDORES_PADRAO: LinhaFornecedor[] = [
 /** Módulo C: parte das vendas com ICMS-ST; 30% quando o usuário ativa o módulo. */
 export const PST_PADRAO = 0.3;
 
+/** Máximo de linhas do Módulo A (mix de tratamentos). */
+export const MAX_LINHAS_MIX = 20;
+
 export const avancadoSchema = z.object({
   mixAtivo: z.boolean().catch(false),
-  mix: z.array(linhaMixSchema).max(20).catch([]),
+  mix: z.array(linhaMixSchema).max(MAX_LINHAS_MIX).catch([]),
   fornecedoresAtivo: z.boolean().catch(false),
   fornecedores: z
     .array(linhaFornecedorSchema)
