@@ -8,7 +8,10 @@ import { taxaSchema } from "./simulacao";
 
 export type ParamKey = keyof RFData["params"];
 
-/** Parâmetros federais editáveis na tela Parâmetros, com rótulo e unidade. */
+/**
+ * Parâmetros federais editáveis na tela Parâmetros, com rótulo e unidade. Ficam de fora os
+ * que o motor não usa (fatorSimples), porque editá-los não mudaria nenhum resultado.
+ */
 export const PARAMETROS_FEDERAIS: { key: ParamKey; rotulo: string; tipo: "taxa" | "valor" }[] = [
   { key: "pcLp", rotulo: "PIS/Cofins no Lucro Presumido (cumulativo)", tipo: "taxa" },
   { key: "pcLr", rotulo: "PIS/Cofins no Lucro Real (não cumulativo)", tipo: "taxa" },
@@ -21,7 +24,6 @@ export const PARAMETROS_FEDERAIS: { key: ParamKey; rotulo: string; tipo: "taxa" 
   { key: "credIcms", rotulo: "Aproveitamento do crédito de ICMS", tipo: "taxa" },
   { key: "inssMei", rotulo: "INSS do MEI (mensal)", tipo: "valor" },
   { key: "encargos", rotulo: "Encargos sobre a folha", tipo: "taxa" },
-  { key: "fatorSimples", rotulo: "Fator do Simples", tipo: "taxa" },
   { key: "sublimite", rotulo: "Sublimite do Simples (ICMS/ISS fora do DAS)", tipo: "valor" },
   { key: "limiteSimples", rotulo: "Limite do Simples Nacional", tipo: "valor" },
   { key: "limiteMei", rotulo: "Limite anual do MEI", tipo: "valor" },
