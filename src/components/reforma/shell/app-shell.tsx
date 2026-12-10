@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Home,
@@ -7,20 +7,25 @@ import {
   History,
   SlidersHorizontal,
   Bell,
+  CalendarRange,
   ShieldCheck,
   LoaderCircle,
+  Menu,
 } from "lucide-react";
 import { useAccess } from "@/components/reforma/acesso/access-provider";
 import { AccessScreen, Brand } from "@/components/reforma/acesso/access-screen";
 import { rotuloVersao } from "@/lib/reforma/versao";
 const navigation = [
-  { to: "/", label: "Início", icon: Home },
-  { to: "/calculadora", label: "Calculadora", icon: Calculator },
-  { to: "/modulos", label: "Módulos", icon: Layers3 },
-  { to: "/historico", label: "Histórico", icon: History },
-  { to: "/parametros", label: "Parâmetros", icon: SlidersHorizontal },
-  { to: "/atualizacoes", label: "Atualizações", icon: Bell },
+  { to: "/", label: "Início", icon: Home, principal: true },
+  { to: "/calculadora", label: "Calculadora", icon: Calculator, principal: true },
+  { to: "/modulos", label: "Módulos", icon: Layers3, principal: true },
+  { to: "/historico", label: "Histórico", icon: History, principal: true },
+  { to: "/linha-do-tempo", label: "Linha do tempo", icon: CalendarRange, principal: false },
+  { to: "/parametros", label: "Parâmetros", icon: SlidersHorizontal, principal: false },
+  { to: "/atualizacoes", label: "Atualizações", icon: Bell, principal: false },
 ] as const;
+const principais = navigation.filter((item) => item.principal);
+const secundarios = navigation.filter((item) => !item.principal);
 export function AppShell({ children }: { children: ReactNode }) {
   const { ready, products, storageWarning, versao, versoesNovas, temVitalicio } = useAccess();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -48,9 +53,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               className={`nav-item ${pathname === to ? "is-active" : ""}`}
               aria-current={pathname === to ? "page" : undefined}
             >
-              <Icon size={19} />
+              <Icon size={19} aria-hidden="true" />
               <span>{label}</span>
-              {pathname === to && <span className="nav-dot" />}
+              {pathname === to && <span className="nav-dot" aria-hidden="true" />}
             </Link>
           ))}
         </nav>
@@ -93,18 +98,86 @@ export function AppShell({ children }: { children: ReactNode }) {
         </footer>
       </div>
       <nav className="mobile-nav" aria-label="Menu no celular">
-        {navigation.map(({ to, label, icon: Icon }) => (
+        {principais.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}
             to={to}
             className={pathname === to ? "is-active" : ""}
             aria-current={pathname === to ? "page" : undefined}
           >
-            <Icon size={19} />
+            <Icon size={20} aria-hidden="true" />
             <span>{label}</span>
           </Link>
         ))}
+        <MenuMais pathname={pathname} temNovidade={temNovidade} />
       </nav>
     </div>
+  );
+}
+
+/**
+ * "Mais" do menu do celular: painel leve acima da barra, sem biblioteca de diálogo (o menu
+ * fica no pacote principal). Fecha com Esc, com toque fora ou ao escolher uma opção.
+ */
+function MenuMais({ pathname, temNovidade }: { pathname: string; temNovidade: boolean }) {
+  const [aberto, setAberto] = useState(false);
+  const botaoRef = useRef<HTMLButtonElement>(null);
+  const painelRef = useRef<HTMLDivElement>(null);
+  const painelId = useId();
+
+  useEffect(() => {
+    if (!aberto) return;
+    painelRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setAberto(false);
+        botaoRef.current?.focus();
+      }
+    };
+    const toque = (e: PointerEvent) => {
+      const alvo = e.target as Node;
+      if (!painelRef.current?.contains(alvo) && !botaoRef.current?.contains(alvo)) setAberto(false);
+    };
+    document.addEventListener("keydown", tecla);
+    document.addEventListener("pointerdown", toque);
+    return () => {
+      document.removeEventListener("keydown", tecla);
+      document.removeEventListener("pointerdown", toque);
+    };
+  }, [aberto]);
+
+  return (
+    <>
+      <button
+        ref={botaoRef}
+        type="button"
+        aria-expanded={aberto}
+        aria-controls={painelId}
+        className={secundarios.some((item) => item.to === pathname) ? "is-active" : ""}
+        onClick={() => setAberto((atual) => !atual)}
+      >
+        <Menu size={20} aria-hidden="true" />
+        <span>
+          Mais
+          {temNovidade && <span className="new-dot" aria-label="Nova versão disponível" />}
+        </span>
+      </button>
+      <div ref={painelRef} id={painelId} className="mobile-mais" hidden={!aberto}>
+        <nav aria-label="Mais opções">
+          {secundarios.map(({ to, label, icon: Icon }) => (
+            <Link
+              key={to}
+              to={to}
+              className={`nav-item ${pathname === to ? "is-active" : ""}`}
+              aria-current={pathname === to ? "page" : undefined}
+              onClick={() => setAberto(false)}
+            >
+              <Icon size={20} aria-hidden="true" />
+              <span>{label}</span>
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </>
   );
 }
