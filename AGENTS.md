@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Application rules
+
+- Keep the supplied calculation engine, its tests, and JSON data byte-for-byte unchanged; all tax calculations must go through useEngine so reference results remain authoritative.
+- Keep app access and simulations browser-only, using guarded rf: storage helpers; the code gate is a convenience, not a security boundary.
+- Preserve the template's TanStack routing and SSR bootstrap while keeping application operations client-side; no new server functions or services are needed.
+- Keep noUncheckedIndexedAccess disabled for compatibility with the unchanged supplied engine and its reference tests; validate external values at application boundaries instead of changing those source files.
