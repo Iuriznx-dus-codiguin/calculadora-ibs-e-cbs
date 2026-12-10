@@ -1,5 +1,4 @@
-import { useState, type FormEvent } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { useId, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   KeyRound,
@@ -12,7 +11,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAccess } from "./access-provider";
-import { kitUrl } from "@/config/products";
+import { kitUrl, linkSeguro, products } from "@/config/products";
+import { versaoMaisRecente } from "@/lib/reforma/versao";
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand ${compact ? "brand-compact" : ""}`}>
@@ -28,64 +28,84 @@ export function Brand({ compact = false }: { compact?: boolean }) {
     </div>
   );
 }
-export function AccessForm({ additional = false }: { additional?: boolean }) {
+export function AccessForm({
+  additional = false,
+  onActivated,
+  autoFocus = false,
+}: {
+  additional?: boolean;
+  onActivated?: () => void;
+  autoFocus?: boolean;
+}) {
   const { activate } = useAccess();
-  const navigate = useNavigate();
+  const inputId = useId();
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [success, setSuccess] = useState("");
   async function submit(event: FormEvent) {
     event.preventDefault();
     setBusy(true);
     setError("");
+    setSuccess("");
     try {
-      await activate(code);
+      const result = await activate(code);
       setCode("");
-      setSuccess(true);
-      if (!additional) await navigate({ to: "/calculadora" });
+      const nomes = result.produtos.map((id) => products[id].nome).join(", ");
+      setSuccess(
+        result.status === "ja-ativo"
+          ? "Este código já estava ativo neste navegador."
+          : `Código ativado: ${nomes}.`,
+      );
+      onActivated?.();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Não foi possível validar. Tente novamente.");
     } finally {
       setBusy(false);
     }
   }
+  const errorId = `${inputId}-erro`;
   return (
-    <form onSubmit={submit} className="access-form">
-      <label htmlFor="access-code">
+    <form onSubmit={submit} className="access-form" noValidate>
+      <label htmlFor={inputId}>
         {additional
           ? "Ativar outro código de acesso"
           : "Digite o código de acesso que você recebeu por e-mail"}
       </label>
       <div className="code-field">
-        <KeyRound size={18} />
+        <KeyRound size={18} aria-hidden="true" />
         <Input
-          id="access-code"
+          id={inputId}
+          name="codigo"
           value={code}
           onChange={(e) => {
             setCode(e.target.value);
-            setSuccess(false);
+            setSuccess("");
+            setError("");
           }}
           placeholder="SEU-CÓDIGO-DE-ACESSO"
           autoComplete="off"
-          required
-          aria-describedby={error ? "access-error" : undefined}
+          autoCapitalize="characters"
+          spellCheck={false}
+          autoFocus={autoFocus}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
         />
       </div>
       {error && (
-        <p id="access-error" className="form-error" role="alert">
+        <p id={errorId} className="form-error" role="alert">
           {error}
         </p>
       )}
       {success && additional && (
-        <p className="text-primary" role="status">
-          Código ativado.
+        <p className="form-success" role="status">
+          {success}
         </p>
       )}
       <Button type="submit" size="lg" disabled={busy || !code.trim()} className="access-submit">
-        {busy ? <LoaderCircle className="animate-spin" /> : null}
+        {busy ? <LoaderCircle className="animate-spin" aria-hidden="true" /> : null}
         {busy ? "Validando código…" : additional ? "Ativar código" : "Acessar calculadora"}
-        <ArrowRight />
+        <ArrowRight aria-hidden="true" />
       </Button>
     </form>
   );
@@ -96,7 +116,7 @@ export function AccessScreen() {
       <header className="access-header">
         <Brand />
         <span className="version-label">
-          EDIÇÃO 2026 <span>·</span> v1.1
+          EDIÇÃO 2026 <span>·</span> v{versaoMaisRecente().versao}
         </span>
       </header>
       <div className="access-layout">
@@ -148,8 +168,8 @@ export function AccessScreen() {
             <span>Sem conta. Seu acesso fica neste navegador.</span>
           </div>
           <div className="access-kit">
-            {kitUrl ? (
-              <a href={kitUrl} target="_blank" rel="noreferrer">
+            {linkSeguro(kitUrl) ? (
+              <a href={linkSeguro(kitUrl) ?? undefined} target="_blank" rel="noreferrer">
                 Ainda não tem acesso?{" "}
                 <strong>
                   Conheça o kit <ArrowUpRight size={14} />
@@ -168,7 +188,7 @@ export function AccessScreen() {
       </div>
       <footer className="access-footer">
         <span>Reforma Fácil — IBS e CBS</span>
-        <span>Legislação de referência · 09/12/2026</span>
+        <span>Legislação de referência · {versaoMaisRecente().data}</span>
       </footer>
     </main>
   );

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useAccess } from "@/components/reforma/acesso/access-provider";
 import { AccessScreen, Brand } from "@/components/reforma/acesso/access-screen";
+import { rotuloVersao } from "@/lib/reforma/versao";
 const navigation = [
   { to: "/", label: "Início", icon: Home },
   { to: "/calculadora", label: "Calculadora", icon: Calculator },
@@ -21,15 +22,16 @@ const navigation = [
   { to: "/atualizacoes", label: "Atualizações", icon: Bell },
 ] as const;
 export function AppShell({ children }: { children: ReactNode }) {
-  const { ready, products, storageWarning } = useAccess();
+  const { ready, products, storageWarning, versao, versoesNovas, temVitalicio } = useAccess();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   if (!ready)
     return (
       <div className="loading-screen">
-        <LoaderCircle className="animate-spin" aria-label="Carregando acesso" />
+        <LoaderCircle className="animate-spin" aria-label="Carregando" role="status" />
       </div>
     );
-  if (!products.length) return <AccessScreen />;
+  if (!products.length || !versao) return <AccessScreen />;
+  const temNovidade = versoesNovas.length > 0 && !temVitalicio;
   const title = navigation.find((item) => item.to === pathname)?.label ?? "Reforma Fácil";
   return (
     <div className="app-layout">
@@ -40,7 +42,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="sidebar-section-label">ÁREA DO KIT</div>
         <nav aria-label="Menu principal">
           {navigation.map(({ to, label, icon: Icon }) => (
-            <Link key={to} to={to} className={`nav-item ${pathname === to ? "is-active" : ""}`}>
+            <Link
+              key={to}
+              to={to}
+              className={`nav-item ${pathname === to ? "is-active" : ""}`}
+              aria-current={pathname === to ? "page" : undefined}
+            >
               <Icon size={19} />
               <span>{label}</span>
               {pathname === to && <span className="nav-dot" />}
@@ -54,9 +61,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span>Salvo neste navegador</span>
           </div>
         </div>
-        <div className="sidebar-version">
-          EDIÇÃO 2026 <span>v1.1</span>
-        </div>
+        <Link to="/atualizacoes" className="sidebar-version">
+          PARÂMETROS{" "}
+          <span>
+            v{versao.versao}
+            {temNovidade && <span className="new-dot" aria-label="Nova versão disponível" />}
+          </span>
+        </Link>
       </aside>
       <div className="app-main">
         <header className="app-header">
@@ -78,12 +89,17 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main className="page-content">{children}</main>
         <footer className="shell-footer">
           <span>Reforma Fácil — IBS e CBS</span>
-          <span>Versão 1.1 · 09/12/2026</span>
+          <span>Parâmetros {rotuloVersao(versao)}</span>
         </footer>
       </div>
       <nav className="mobile-nav" aria-label="Menu no celular">
         {navigation.map(({ to, label, icon: Icon }) => (
-          <Link key={to} to={to} className={pathname === to ? "is-active" : ""}>
+          <Link
+            key={to}
+            to={to}
+            className={pathname === to ? "is-active" : ""}
+            aria-current={pathname === to ? "page" : undefined}
+          >
             <Icon size={19} />
             <span>{label}</span>
           </Link>
