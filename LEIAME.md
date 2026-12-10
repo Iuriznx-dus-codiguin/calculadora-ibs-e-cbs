@@ -1,49 +1,66 @@
 # Calculadora Reforma Fácil — IBS e CBS
 
-Base em português do Brasil, executada no navegador, sem backend de aplicação, banco de dados, conta ou login. O projeto mantém React, TypeScript, Vite, Tailwind v4, shadcn/ui e a estrutura TanStack Start do ambiente Lovable. Não foi convertido em outro framework.
+Versão online do kit de planilhas da reforma tributária. Roda inteira no navegador: sem backend, sem banco de dados, sem login e sem envio de dados. O que o usuário salva fica no `localStorage`, em chaves `rf:v1:…`.
 
 ## Acesso de demonstração
 
-Digite um destes códigos na primeira tela:
-
 | Código          | Produtos incluídos                                        |
 | --------------- | --------------------------------------------------------- |
-| `RF-CORE-DEMO`  | Calculadora e parâmetros (`core`)                         |
+| `RF-CORE-DEMO`  | Calculadora (`core`)                                      |
 | `RF-SPLIT-DEMO` | `core` e `split`                                          |
 | `RF-PRO-DEMO`   | `core`, `lifetime`, `split`, `planejamento` e `combo_pro` |
 
-Maiúsculas e espaços não fazem diferença. Os códigos são comparados por SHA-256 com `src/config/access.ts`. O acesso ativado fica em `rf:access`, com os hashes, não o código em texto. Novos códigos podem ser ativados em Módulos. `combo_pro` libera classificação, checklist e comparador; split e planejamento exigem seus próprios produtos. `lifetime` inclui a calculadora e não expira por versão.
+Maiúsculas e espaços não fazem diferença. **Por padrão eles só funcionam em desenvolvimento** (`npm run dev` e pré-visualização do editor), porque este repositório é público e o `RF-PRO-DEMO` libera tudo. Para aceitá-los também no site publicado, mude `CODIGOS_DEMO` para `"sempre"` em `src/config/access.ts` — e volte para `"desenvolvimento"` antes de começar a vender.
 
-**Este bloqueio é uma conveniência de interface, não uma proteção forte.** Os hashes, o motor e os dados estão disponíveis no navegador; uma pessoa com conhecimento técnico pode contornar o bloqueio ou alterar o armazenamento local. Não use esta base para proteger informação confidencial.
+O bloqueio por código é uma conveniência de interface, não uma proteção forte: o app e os dados estão no navegador.
 
-## Configuração
+## Preencher produtos, preços e links
 
-- Preencha os nomes, preços e links de checkout em `src/config/products.ts`.
-- Preencha `kitUrl` nesse arquivo com o endereço da landing page. Enquanto estiver vazio, “Conheça o kit” não navega para um endereço inventado.
-- Gere um hash com `npm run hash CODIGO` e adicione `{ hash, produtos, versaoMaxima }` a `src/config/access.ts`. A versão numérica atual está em `APP_VERSION`.
-- `rf:calculator` guarda os dados e seletores da última simulação, não um histórico. Leituras e escritas estão protegidas com try/catch. Limpar os dados do navegador remove acesso e simulação.
+Edite `src/config/products.ts`. Para cada produto:
 
-## Motor original
+- `preco`: valor em reais (`47`, `26`…). `null` esconde o preço.
+- `checkout`: link `https://` da página de pagamento. Vazio desativa o botão "Comprar".
+- `promessa`: frase curta exibida no cartão e na tela bloqueada.
 
-Os quatro arquivos em `src/lib/reforma/` (`engine.ts`, `engine.test.ts`, `rfData.json`, `checklist.json`) foram copiados sem alterações. Vitest já estava instalado. Os 14 testes de referência passaram antes da implementação das telas.
+Preencha também `kitUrl` (landing page, usada em "Conheça o kit"). Os módulos e o produto que libera cada um ficam na lista `modulos` do mesmo arquivo.
 
-`useEngine` é a única entrada do cálculo da interface. A interface apenas formata resultados, agrupa tributos retornados pelo motor e calcula a variação entre totais. O exemplo inicial retorna R$ 17.530,00 hoje e R$ 25.638,89 em 2033 (R$ 25.639 arredondados).
+## Criar um código de acesso novo
 
-A configuração `noUncheckedIndexedAccess` foi desativada para compilar os arquivos originais sem modificá-los; as demais verificações estritas são mantidas e os valores salvos são validados antes do uso.
+1. Escolha um código **longo e aleatório** (16+ caracteres, ex.: `RF-CORE-7Q4M-X2KD-9TPA`). O hash fica público; código curto pode ser adivinhado.
+2. Rode:
 
-## Etapa atual
+   ```sh
+   npm run hash RF-CORE-7Q4M-X2KD-9TPA
+   ```
 
-- Calculadora completa: regimes, setor, valores mensais, ano, cenário, resultados e evolução anual.
-- Simples: RBT12, anexo e opção; MEI: atividade; Lucro Real: margem; cenário personalizado: referências de CBS e IBS.
-- Início, Histórico, Parâmetros e Atualizações: “Em construção”.
-- Módulos: cinco módulos, “Em construção” para incluídos e cadeado para os demais.
-- Menu lateral no computador e barra inferior no celular.
-- Aviso educativo em toda tela de resultado, com referência em 09/12/2026.
+3. Cole a linha impressa em `accessCodes`, em `src/config/access.ts`, e ajuste `produtos` e `versaoMaxima`.
+4. Nunca grave o código em texto no repositório: só o hash.
 
-## Testes e execução
+`versaoMaxima` é a última versão de parâmetros que o código inclui. Quem tem `lifetime` usa sempre a versão mais recente; os demais usam a maior `versaoMaxima` entre os códigos ativados.
+
+## Publicar uma versão nova dos parâmetros
+
+O `src/lib/reforma/rfData.json` não é editado. Cada versão entra no fim da lista de `src/data/versoes.ts` com `versao`, `data`, `changelog` e um `payload` só com o que mudou (objetos são mesclados; listas, como `scenarios`, entram inteiras). Depois rode `npm test`: os testes conferem se a versão gera dados completos. O passo a passo completo está em `docs/ATUALIZAR_PARAMETROS.md`.
+
+## Dados no navegador
+
+| Chave               | Conteúdo                                               |
+| ------------------- | ------------------------------------------------------ |
+| `rf:v1:acesso`      | Hashes dos códigos ativados (nunca o código)           |
+| `rf:v1:calculadora` | Últimos dados digitados na Calculadora                 |
+| `rf:v1:ajustes`     | Cenário escolhido, personalizado e parâmetros editados |
+
+Toda leitura passa por `try/catch` e validação com zod; dado vazio, corrompido ou bloqueado volta ao padrão sem derrubar a tela. As chaves antigas `rf:access` e `rf:calculator` são migradas automaticamente.
+
+## Motor de cálculo
+
+`engine.ts`, `engine.test.ts`, `rfData.json` e `checklist.json` em `src/lib/reforma/` são a fonte da verdade e ficam idênticos aos originais. A interface só calcula através de `useEngine` (`src/hooks/use-engine.ts`), que monta o motor com o `rfData`, a versão de parâmetros do código e os ajustes do usuário.
+
+## Comandos
 
 ```sh
-npm run dev
-npm run test -- --maxWorkers=2
-npm run hash RF-NOVO-CODIGO
+npm run dev      # servidor local
+npm test         # testes (motor, armazenamento, versões, códigos)
+npm run build    # build de produção
+npm run lint     # ESLint + Prettier
 ```
