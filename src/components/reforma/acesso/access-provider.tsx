@@ -1,46 +1,75 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { accessCodes, hashCode, supportsVersion } from "@/config/access";
-import { APP_VERSION, type ProductId } from "@/config/products";
-import { readSaved, writeSaved } from "@/lib/reforma/storage";
-function validCodes(hashes: string[]) {
-  return accessCodes.filter(
-    (code) => hashes.includes(code.hash) && supportsVersion(code, APP_VERSION),
-  );
-}
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import {
+  codigosAceitos,
+  demoPermitido,
+  hashCode,
+  accessCodes,
+  type AccessCode,
+} from "@/config/access";
+import type { ProductId } from "@/config/products";
+import type { VersaoParametros } from "@/data/versoes";
+import { useStoredState } from "@/hooks/use-stored-state";
+import { acessoStore } from "@/lib/reforma/stores";
+import { escolherVersao, versaoMaisRecente, versoesNaoIncluidas } from "@/lib/reforma/versao";
+
+export type ResultadoAtivacao = { status: "ativado" | "ja-ativo"; produtos: ProductId[] };
+
 interface AccessState {
   ready: boolean;
+  /** Códigos ativos e aceitos neste ambiente. */
+  codigos: AccessCode[];
   products: ProductId[];
-  activate: (code: string) => Promise<void>;
+  temVitalicio: boolean;
+  /** Versão de parâmetros em uso (null sem código ativo). */
+  versao: VersaoParametros | null;
+  maisRecente: VersaoParametros;
+  /** Versões publicadas que o código do usuário não inclui. */
+  versoesNovas: VersaoParametros[];
+  activate: (code: string) => Promise<ResultadoAtivacao>;
   storageWarning: boolean;
 }
+
 const AccessContext = createContext<AccessState | null>(null);
+
 export function AccessProvider({ children }: { children: ReactNode }) {
-  const [ready, setReady] = useState(false);
-  const [hashes, setHashes] = useState<string[]>([]);
-  const [storageWarning, setStorageWarning] = useState(false);
-  useEffect(() => {
-    const stored = readSaved("access");
-    if (Array.isArray(stored))
-      setHashes(stored.filter((value): value is string => typeof value === "string"));
-    setReady(true);
-  }, []);
-  const products = [...new Set(validCodes(hashes).flatMap((code) => code.produtos))];
-  async function activate(input: string) {
+  const { value, setValue, ready, error } = useStoredState(acessoStore);
+
+  const derived = useMemo(() => {
+    const aceitos = codigosAceitos();
+    const codigos = aceitos.filter((code) => value.hashes.includes(code.hash));
+    const products = [...new Set(codigos.flatMap((code) => code.produtos))];
+    const versao = escolherVersao(codigos);
+    return {
+      codigos,
+      products,
+      temVitalicio: products.includes("lifetime"),
+      versao,
+      versoesNovas: versao ? versoesNaoIncluidas(versao) : [],
+    };
+  }, [value.hashes]);
+
+  async function activate(input: string): Promise<ResultadoAtivacao> {
+    if (!input.trim()) throw new Error("Digite o código de acesso.");
     const hash = await hashCode(input);
     const code = accessCodes.find((entry) => entry.hash === hash);
     if (!code) throw new Error("Código não encontrado. Confira o código recebido por e-mail.");
-    if (!validCodes([hash]).length)
-      throw new Error("Este código não inclui esta versão da calculadora.");
-    const next = [...new Set([...hashes, hash])];
-    setStorageWarning(!writeSaved("access", next));
-    setHashes(next);
+    if (code.demo && !demoPermitido())
+      throw new Error("Este código de demonstração não vale no site publicado.");
+    if (value.hashes.includes(hash)) return { status: "ja-ativo", produtos: code.produtos };
+    setValue((previous) => ({ hashes: [...new Set([...previous.hashes, hash])] }));
+    return { status: "ativado", produtos: code.produtos };
   }
-  return (
-    <AccessContext.Provider value={{ ready, products, activate, storageWarning }}>
-      {children}
-    </AccessContext.Provider>
-  );
+
+  const state: AccessState = {
+    ready,
+    ...derived,
+    maisRecente: versaoMaisRecente(),
+    activate,
+    storageWarning: error !== null,
+  };
+  return <AccessContext.Provider value={state}>{children}</AccessContext.Provider>;
 }
+
 export function useAccess() {
   const context = useContext(AccessContext);
   if (!context) throw new Error("O acesso precisa do provedor da aplicação.");
