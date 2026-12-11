@@ -188,6 +188,7 @@ export function AccessScreen() {
       </div>
       <footer className="access-footer">
         <span>Reforma Fácil — IBS e CBS</span>
+        <a href="/privacidade">Privacidade</a>
         <span>Legislação de referência · {versaoMaisRecente().data}</span>
       </footer>
     </main>
