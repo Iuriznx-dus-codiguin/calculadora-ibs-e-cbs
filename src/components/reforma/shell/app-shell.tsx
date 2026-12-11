@@ -43,6 +43,26 @@ function tituloDa(pathname: string): { secao: string | null; titulo: string } {
   const modulo = modulos.find((m) => m.id === id);
   return { secao: item.label, titulo: modulo?.nome ?? "Página não encontrada" };
 }
+
+/** Única página aberta sem código de acesso. */
+const ROTA_PUBLICA = "/privacidade";
+
+/** Moldura simples para a página pública, antes do código de acesso. */
+function PaginaPublica({ children }: { children: ReactNode }) {
+  return (
+    <div className="access-page pagina-publica">
+      <header className="access-header">
+        <a href="/" className="brand-link" aria-label="Reforma Fácil, voltar à tela de acesso">
+          <Brand />
+        </a>
+      </header>
+      <main id="conteudo" className="page-content">
+        {children}
+      </main>
+    </div>
+  );
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const { ready, products, storageWarning, versao, versoesNovas, temVitalicio } = useAccess();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -52,11 +72,15 @@ export function AppShell({ children }: { children: ReactNode }) {
         <LoaderCircle className="animate-spin" aria-label="Carregando" role="status" />
       </div>
     );
-  if (!products.length || !versao) return <AccessScreen />;
+  if (!products.length || !versao)
+    return pathname === ROTA_PUBLICA ? <PaginaPublica>{children}</PaginaPublica> : <AccessScreen />;
   const temNovidade = versoesNovas.length > 0 && !temVitalicio;
   const { secao, titulo } = tituloDa(pathname);
   return (
     <div className="app-layout">
+      <a href="#conteudo" className="skip-link">
+        Pular para o conteúdo
+      </a>
       <aside className="sidebar">
         <Link to="/" className="brand-link">
           <Brand compact />
@@ -114,9 +138,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             O navegador não permitiu salvar o acesso. Ele estará ativo apenas nesta visita.
           </div>
         )}
-        <main className="page-content">{children}</main>
+        <main id="conteudo" tabIndex={-1} className="page-content">
+          {children}
+        </main>
         <footer className="shell-footer">
           <span>Reforma Fácil — IBS e CBS</span>
+          <Link to="/privacidade">Privacidade</Link>
           <span>Parâmetros {rotuloVersao(versao)}</span>
         </footer>
       </div>

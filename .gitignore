@@ -16,6 +16,10 @@ dist-ssr
 .nitro
 *.local
 
+# Playwright
+test-results/
+playwright-report/
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

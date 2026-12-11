@@ -36,7 +36,7 @@ function UltimaSimulacao() {
       <div className="home-card home-empty">
         <Calculator size={26} strokeWidth={1.5} aria-hidden="true" />
         <div>
-          <h3>Você ainda não fez uma simulação</h3>
+          <h2>Você ainda não fez uma simulação</h2>
           <p>Informe regime, setor e valores mensais para ver a carga de hoje até 2033.</p>
         </div>
         <Button asChild>
@@ -55,9 +55,9 @@ function UltimaSimulacao() {
     <div className="home-card home-last">
       <div className="home-last-main">
         <span className="eyebrow">ÚLTIMA SIMULAÇÃO</span>
-        <h3>
+        <h2>
           {input.regime} · {input.setor}
-        </h3>
+        </h2>
         <p>Faturamento mensal de {brl(input.R)}</p>
       </div>
       <dl className="home-last-figures">
