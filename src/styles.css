@@ -3425,3 +3425,313 @@ tr.is-indisponivel td {
     text-align: center;
   }
 }
+
+/* ------------------------------------------------------------------ Fase 4: histórico, backup e PDF */
+
+.acoes-simulacao {
+  margin-top: 28px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.acoes-simulacao-texto {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.acoes-simulacao-botoes,
+.historico-backup-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.acoes-simulacao-botoes > button,
+.historico-backup-botoes > button {
+  min-height: 40px;
+  height: auto;
+  white-space: normal;
+}
+.acoes-simulacao-aviso {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--success-ink);
+}
+.acoes-simulacao-aviso:not(:empty) {
+  margin-top: 12px;
+}
+.acoes-simulacao-aviso.is-erro {
+  color: var(--destructive);
+}
+.acoes-simulacao-aviso a,
+.historico-cheio a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.campo-dialogo {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 20px;
+}
+.historico-cheio {
+  margin: 18px 0 20px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  border-radius: 6px;
+  background: var(--warning-surface);
+  color: var(--warning-ink);
+}
+
+.historico-privacidade {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  border-radius: 6px;
+  background: var(--accent);
+  border-left: 4px solid var(--primary);
+}
+.historico-privacidade > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--success-ink);
+}
+.storage-warning[role="alert"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.historico-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.historico-barra > button {
+  min-height: 40px;
+}
+.historico-instrucao {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.historico-lista {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .historico-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.historico-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--subtle-shadow);
+}
+.historico-cartao.is-selecionada {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.historico-cartao-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.historico-tipo {
+  display: inline-flex;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 650;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+.historico-tipo.is-calculadora {
+  background: var(--accent);
+}
+.historico-selecao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.historico-nome {
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.historico-meta {
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+.historico-destaques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  margin: 2px 0;
+}
+.historico-destaques > div {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--muted);
+  min-width: 0;
+}
+.historico-destaques dt {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.35;
+}
+.historico-destaques dd {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.historico-bloqueada {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.historico-bloqueada > svg {
+  flex: none;
+  margin-top: 3px;
+}
+.historico-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.historico-acoes > button {
+  min-height: 36px;
+}
+.historico-excluir:hover {
+  color: var(--destructive);
+}
+.historico-renomear {
+  display: grid;
+  gap: 6px;
+}
+.historico-renomear .field-hint,
+.historico-renomear .field-error {
+  margin: 0;
+}
+.historico-renomear-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.historico-comparacao {
+  margin-bottom: 22px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+}
+.historico-comparacao .results-heading {
+  margin-top: 0;
+}
+.historico-comparacao .table-scroll {
+  margin-top: 14px;
+}
+.historico-legenda-tabela {
+  padding: 10px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  caption-side: top;
+}
+.historico-tabela-comparacao td,
+.historico-tabela-comparacao th {
+  white-space: normal;
+  min-width: 110px;
+}
+.historico-tabela-comparacao tbody th {
+  font-weight: 550;
+  min-width: 160px;
+}
+.historico-tabela-comparacao td:last-child {
+  white-space: nowrap;
+}
+.historico-tabela-comparacao tr.is-diferente td:last-child {
+  font-weight: 700;
+}
+
+.historico-backup {
+  margin-top: 34px;
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.historico-backup-texto {
+  margin: 4px 0 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  max-width: 75ch;
+}
+.historico-previa {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.historico-previa h3 {
+  font-size: 15px;
+  font-weight: 750;
+}
+.historico-previa ul {
+  margin: 8px 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+.historico-previa-subtitulo {
+  margin-top: 8px;
+  font-weight: 650;
+}
+.historico-previa-ignoradas {
+  color: var(--muted-foreground);
+}
+.historico-previa-alerta {
+  margin: 10px 0 14px;
+  color: var(--warning-ink);
+  font-weight: 600;
+}
