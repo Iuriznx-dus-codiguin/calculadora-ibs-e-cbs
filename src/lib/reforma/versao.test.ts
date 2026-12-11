@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { VERSAO_BASE, versoes, type VersaoParametros } from "@/data/versoes";
+import { indicePersonalizado } from "./ajustes";
 import { createEngine } from "./engine";
 import { rfDataSchema } from "./rf-data-schema";
 import {
@@ -106,6 +107,16 @@ describe("versões publicadas (src/data/versoes.ts)", () => {
     ).total;
     expect(Number.isFinite(total)).toBe(true);
   });
+  it.each(versoes.map((v) => [v.versao]))(
+    "v%s mantém os cenários nas mesmas posições (a escolha do usuário é salva pelo índice)",
+    (versao) => {
+      const dados = dadosDaVersao(versao);
+      expect(dados.scenarios).toHaveLength(dadosBase.scenarios.length);
+      const personalizado = indicePersonalizado(dados);
+      expect(personalizado).toBe(indicePersonalizado(dadosBase));
+      expect(dados.scenarios[personalizado].name.startsWith("Personalizado")).toBe(true);
+    },
+  );
   it("a mais recente é a última da lista", () => {
     expect(versaoMaisRecente()).toBe(versoes.at(-1));
   });
