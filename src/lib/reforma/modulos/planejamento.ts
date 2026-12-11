@@ -3,7 +3,8 @@
  * Não calcula imposto: o cálculo é todo do motor.
  */
 import { z } from "zod";
-import type { RFData } from "../engine";
+import type { Engine, RFData } from "../engine";
+import { brl } from "../format";
 import { ANEXOS, ANOS_COMPARACAO, TIPOS_MEI, dinheiroSchema, taxaSchema } from "../simulacao";
 import { defineStore } from "../storage";
 
@@ -52,4 +53,21 @@ export function paraPlanInput(estado: EstadoPlanejamento, data: RFData) {
     ? estado.setor
     : (data.sectors[0]?.name ?? estado.setor);
   return { ...estado, setor };
+}
+
+export type LinhaPlano = ReturnType<Engine["plan"]>["rows"][number];
+
+/** Por que o regime não aparece no ranking: explica o limite do motor, não recalcula nada. */
+export function motivoIndisponivel(linha: LinhaPlano, params: Engine["params"]): string {
+  switch (linha.key) {
+    case "SD":
+    case "SH":
+      return `RBT12 acima do limite do Simples (${brl(params.limiteSimples)}).`;
+    case "LP":
+      return `Faturamento anual acima do limite do Presumido (${brl(params.limiteLucroPresumido)}).`;
+    case "MEI":
+      return `Faturamento acima do limite anual do MEI (${brl(params.limiteMei)}).`;
+    default:
+      return "Indisponível neste caso.";
+  }
 }
