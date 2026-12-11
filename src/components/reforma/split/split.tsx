@@ -18,6 +18,7 @@ import {
 } from "@/components/reforma/comum/campos";
 import { BarrasHorizontais } from "@/components/reforma/comum/barras-horizontais";
 import { RodapeResultado } from "@/components/reforma/comum/rodape-resultado";
+import { AcoesSimulacao } from "@/components/reforma/historico/acoes-simulacao";
 import { SomaPercentual } from "@/components/reforma/comum/soma-percentual";
 import { useEngine } from "@/hooks/use-engine";
 import { useStoredState } from "@/hooks/use-stored-state";
@@ -484,6 +485,7 @@ export function SplitPayment() {
         </>
       )}
 
+      {ready && <AcoesSimulacao simulacao={{ tipo: "split", dados: estado }} />}
       <RodapeResultado dataReferencia={versao.data} />
     </>
   );

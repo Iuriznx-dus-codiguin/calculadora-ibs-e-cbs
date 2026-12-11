@@ -6,6 +6,7 @@ import { Switch } from "@/components/ui/switch";
 import { BarrasHorizontais } from "@/components/reforma/comum/barras-horizontais";
 import { CampoDinheiro, CampoPercentual, CampoSelecao } from "@/components/reforma/comum/campos";
 import { RodapeResultado } from "@/components/reforma/comum/rodape-resultado";
+import { AcoesSimulacao } from "@/components/reforma/historico/acoes-simulacao";
 import { useEngine } from "@/hooks/use-engine";
 import { useStoredState } from "@/hooks/use-stored-state";
 import { brl, percent, sinal } from "@/lib/reforma/format";
@@ -379,6 +380,7 @@ export function Planejamento() {
         </>
       )}
 
+      {ready && <AcoesSimulacao simulacao={{ tipo: "planejamento", dados: estado }} />}
       <RodapeResultado dataReferencia={versao.data} />
     </>
   );

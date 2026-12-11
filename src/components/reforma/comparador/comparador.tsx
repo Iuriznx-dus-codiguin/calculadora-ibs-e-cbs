@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CampoDinheiro, CampoSelecao } from "@/components/reforma/comum/campos";
 import { RodapeResultado } from "@/components/reforma/comum/rodape-resultado";
+import { AcoesSimulacao } from "@/components/reforma/historico/acoes-simulacao";
 import { useEngine } from "@/hooks/use-engine";
 import { useStoredState } from "@/hooks/use-stored-state";
 import { baixarArquivo } from "@/lib/reforma/download";
@@ -656,6 +657,7 @@ export function Comparador() {
         </>
       )}
 
+      {ready && <AcoesSimulacao simulacao={{ tipo: "comparador", dados: estado }} />}
       <RodapeResultado dataReferencia={versao.data} />
     </>
   );
