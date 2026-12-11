@@ -37,14 +37,20 @@ describe("tela de acesso", () => {
 
   it("apagar os dados remove todas as chaves rf: e mantém a confirmação na tela", async () => {
     ativarAcesso(HASH_DEMO.core);
-    historicoStore.write([
-      criarSimulacao("calculadora", ESTADO_CALCULADORA_INICIAL, {
-        nome: "Teste",
-        ajustes: AJUSTES_PADRAO,
-        versao: "1.1",
-      }),
-    ]);
+    const gravado = historicoStore.write({
+      simulacoes: [
+        criarSimulacao("calculadora", ESTADO_CALCULADORA_INICIAL, {
+          nome: "Teste",
+          ajustes: AJUSTES_PADRAO,
+          versao: "1.1",
+        }),
+      ],
+    });
+    expect(gravado.ok).toBe(true);
     renderApp("/privacidade");
+    expect(
+      await screen.findByText("Há 2 itens salvos pelo app neste navegador."),
+    ).toBeInTheDocument();
     fireEvent.click(await screen.findByRole("button", { name: "Apagar todos os dados do app" }));
     fireEvent.click(await screen.findByRole("button", { name: "Apagar tudo" }));
     expect(
