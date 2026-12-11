@@ -139,6 +139,18 @@ export function listKeys(): string[] {
   }
 }
 
+/**
+ * Evento disparado na própria aba quando um dado é gravado fora do hook que o exibe (abrir uma
+ * simulação do histórico, importar um backup). O evento "storage" do navegador só avisa as outras
+ * abas.
+ */
+export const EVENTO_GRAVADO = "rf:gravado";
+
+export function avisarGravacao(key: string): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent<string>(EVENTO_GRAVADO, { detail: key }));
+}
+
 export interface StoreDefinition<T> {
   /** Nome curto; vira a chave "rf:v1:<nome>". */
   name: string;

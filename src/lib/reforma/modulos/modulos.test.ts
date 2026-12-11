@@ -104,7 +104,7 @@ describe("Comparador", () => {
 
   it("exporta e importa CSV sem perder dados", () => {
     const csv = exportarCsv(ITENS_EXEMPLO);
-    expect(csv.startsWith("﻿nome;tipo;tratamento;preco")).toBe(true);
+    expect(csv.startsWith("\ufeffnome;tipo;tratamento;preco")).toBe(true);
     const { itens, erros } = importarCsv(csv, data);
     expect(erros).toEqual([]);
     expect(itens.map(({ id: _id, ...resto }) => resto)).toEqual(

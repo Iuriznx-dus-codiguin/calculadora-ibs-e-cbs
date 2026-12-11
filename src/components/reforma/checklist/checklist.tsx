@@ -43,7 +43,11 @@ const classeStatus: Record<StatusChecklist, string> = {
   "Não se aplica": "is-na",
 };
 
-const normalizar = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const normalizar = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 
 function Barra({ pct, rotulo }: { pct: number; rotulo: string }) {
   const valor = Math.round(pct * 100);

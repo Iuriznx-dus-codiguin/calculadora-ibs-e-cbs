@@ -5,6 +5,7 @@ import { useAccess } from "@/components/reforma/acesso/access-provider";
 import { AccessForm } from "@/components/reforma/acesso/access-screen";
 import { GraficoAnual } from "@/components/reforma/comum/grafico-anual";
 import { RodapeResultado } from "@/components/reforma/comum/rodape-resultado";
+import { AcoesSimulacao } from "@/components/reforma/historico/acoes-simulacao";
 import { useAjustes } from "@/components/reforma/parametros/ajustes-provider";
 import { canUseCore } from "@/config/products";
 import { useEngine } from "@/hooks/use-engine";
@@ -193,6 +194,7 @@ function CalculadoraLiberada({ abrirAjustes }: { abrirAjustes: boolean }) {
         </>
       )}
 
+      {ready && <AcoesSimulacao simulacao={{ tipo: "calculadora", dados: estado }} />}
       <RodapeResultado dataReferencia={versao.data} />
     </>
   );

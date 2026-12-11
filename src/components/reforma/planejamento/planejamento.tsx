@@ -6,11 +6,12 @@ import { Switch } from "@/components/ui/switch";
 import { BarrasHorizontais } from "@/components/reforma/comum/barras-horizontais";
 import { CampoDinheiro, CampoPercentual, CampoSelecao } from "@/components/reforma/comum/campos";
 import { RodapeResultado } from "@/components/reforma/comum/rodape-resultado";
+import { AcoesSimulacao } from "@/components/reforma/historico/acoes-simulacao";
 import { useEngine } from "@/hooks/use-engine";
 import { useStoredState } from "@/hooks/use-stored-state";
-import type { Engine } from "@/lib/reforma/engine";
 import { brl, percent, sinal } from "@/lib/reforma/format";
 import {
+  motivoIndisponivel,
   paraPlanInput,
   planejamentoStore,
   type EstadoPlanejamento,
@@ -21,24 +22,6 @@ import { calculadoraStore } from "@/lib/reforma/stores";
 import { rotuloVersao } from "@/lib/reforma/versao";
 
 const ID_TABELA = "plan-tabela-regimes";
-
-type Plano = ReturnType<Engine["plan"]>;
-type LinhaPlano = Plano["rows"][number];
-
-/** Por que o regime não aparece no ranking: explica o limite do motor, não recalcula nada. */
-function motivoIndisponivel(linha: LinhaPlano, params: Engine["params"]): string {
-  switch (linha.key) {
-    case "SD":
-    case "SH":
-      return `RBT12 acima do limite do Simples (${brl(params.limiteSimples)}).`;
-    case "LP":
-      return `Faturamento anual acima do limite do Presumido (${brl(params.limiteLucroPresumido)}).`;
-    case "MEI":
-      return `Faturamento acima do limite anual do MEI (${brl(params.limiteMei)}).`;
-    default:
-      return "Indisponível neste caso.";
-  }
-}
 
 export function Planejamento() {
   const {
@@ -397,6 +380,7 @@ export function Planejamento() {
         </>
       )}
 
+      {ready && <AcoesSimulacao simulacao={{ tipo: "planejamento", dados: estado }} />}
       <RodapeResultado dataReferencia={versao.data} />
     </>
   );
