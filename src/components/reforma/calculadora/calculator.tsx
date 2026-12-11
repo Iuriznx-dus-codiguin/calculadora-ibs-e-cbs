@@ -11,25 +11,17 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useEngine, reformaData } from "@/hooks/use-engine";
-import { type CalcInput, type Ano } from "@/lib/reforma/engine";
+import { useEngine } from "@/hooks/use-engine";
+import { useStoredState } from "@/hooks/use-stored-state";
+import { type Ano } from "@/lib/reforma/engine";
 import { brl, percent, educationalNotice } from "@/lib/reforma/format";
-import { readSaved, writeSaved } from "@/lib/reforma/storage";
+import { calculadoraStore } from "@/lib/reforma/stores";
+import { paraCalcInput, type Entrada } from "@/lib/reforma/simulacao";
+import { indicePersonalizado, nomeCenario, type CenarioPersonalizado } from "@/lib/reforma/ajustes";
+import { useAjustes } from "@/components/reforma/parametros/ajustes-provider";
 import { canUseCore } from "@/config/products";
-import { useAccess } from "./access-provider";
-import { AccessForm } from "./access-screen";
-const initial: CalcInput = {
-  regime: "Lucro Presumido",
-  setor: "Serviços em geral",
-  R: 100000,
-  Cb: 5000,
-  Cs: 15000,
-  rbt12: 1200000,
-  anexo: "III",
-  opcao: "Dentro do DAS",
-  tipoMei: "Serviços",
-  margem: 0.1,
-};
+import { useAccess } from "@/components/reforma/acesso/access-provider";
+import { AccessForm } from "@/components/reforma/acesso/access-screen";
 function SelectField({
   label,
   id,
@@ -112,76 +104,35 @@ function MoneyField({
 }
 export function Calculator() {
   const { products } = useAccess();
-  const [input, setInput] = useState<CalcInput>(initial);
-  const [year, setYear] = useState<Ano>(2033);
-  const [scenario, setScenario] = useState(0);
-  const [loaded, setLoaded] = useState(false);
-  const [saveFailed, setSaveFailed] = useState(false);
-  const [custom, setCustom] = useState({ cbs2728: 0.105, cbs2933: 0.088, ibsRef: 0.177 });
-  useEffect(() => {
-    const stored = readSaved("calculator");
-    if (
-      stored &&
-      typeof stored === "object" &&
-      "input" in stored &&
-      stored.input &&
-      typeof stored.input === "object"
-    ) {
-      const saved = stored.input as Record<string, unknown>;
-      const next = { ...initial };
-      if ("regime" in saved && reformaData.regimes.some((regime) => regime === saved["regime"]))
-        next.regime = saved["regime"] as CalcInput["regime"];
-      if ("setor" in saved && reformaData.sectors.some((sector) => sector.name === saved["setor"]))
-        next.setor = String(saved["setor"]);
-      for (const key of ["R", "Cb", "Cs", "rbt12", "margem"] as const) {
-        const value = saved[key];
-        if (typeof value === "number" && Number.isFinite(value) && value >= 0) next[key] = value;
-      }
-      const anexo = reformaData.anexos.find((value) => value === saved["anexo"]);
-      const opcao = reformaData.opcoesSimples.find((value) => value === saved["opcao"]);
-      const tipoMei = reformaData.tiposMei.find((value) => value === saved["tipoMei"]);
-      if (anexo) next.anexo = anexo;
-      if (opcao) next.opcao = opcao;
-      if (tipoMei) next.tipoMei = tipoMei;
-      setInput(next);
-      if ("year" in stored && reformaData.years.includes(stored.year as Ano))
-        setYear(stored.year as Ano);
-      if (
-        "scenario" in stored &&
-        typeof stored.scenario === "number" &&
-        reformaData.scenarios[stored.scenario]
-      )
-        setScenario(stored.scenario);
-      if ("custom" in stored && stored.custom && typeof stored.custom === "object") {
-        const c = stored.custom;
-        if (
-          "cbs2728" in c &&
-          "cbs2933" in c &&
-          "ibsRef" in c &&
-          typeof c.cbs2728 === "number" &&
-          typeof c.cbs2933 === "number" &&
-          typeof c.ibsRef === "number" &&
-          [c.cbs2728, c.cbs2933, c.ibsRef].every((v) => Number.isFinite(v) && v >= 0 && v <= 1)
-        )
-          setCustom({ cbs2728: c.cbs2728, cbs2933: c.cbs2933, ibsRef: c.ibsRef });
-      }
-    }
-    setLoaded(true);
-  }, []);
-  useEffect(() => {
-    if (loaded) setSaveFailed(!writeSaved("calculator", { input, year, scenario, custom }));
-  }, [input, year, scenario, custom, loaded]);
-  const engine = useEngine({
-    scenarioIndex: scenario,
-    ...(scenario === 3 ? { customScenario: custom } : {}),
-  });
+  const {
+    value: estado,
+    setValue: setEstado,
+    error: storageError,
+  } = useStoredState(calculadoraStore);
+  const { ajustes, setAjustes } = useAjustes();
+  const { engine, data, cenario: scenario } = useEngine();
+  const personalizadoIdx = indicePersonalizado(data);
+  const padraoPersonalizado = data.scenarios[personalizadoIdx];
+  const custom = ajustes.personalizado ?? {
+    cbs2728: padraoPersonalizado.cbs2728,
+    cbs2933: padraoPersonalizado.cbs2933,
+    ibsRef: padraoPersonalizado.ibsRef,
+  };
+  const year = estado.ano;
+  const input = useMemo(() => paraCalcInput(estado.entrada, data), [estado.entrada, data]);
   const today = useMemo(() => engine.calc(input, "HOJE"), [engine, input]);
   const result = useMemo(() => engine.calc(input, year), [engine, input, year]);
   const timeline = useMemo(() => engine.timeline(input), [engine, input]);
   const delta = result.total - today.total;
   const deltaPct = today.total === 0 ? 0 : delta / today.total;
-  const update = <K extends keyof CalcInput>(key: K, value: CalcInput[K]) =>
-    setInput((previous) => ({ ...previous, [key]: value }));
+  const update = <K extends keyof Entrada>(key: K, value: Entrada[K]) =>
+    setEstado((previous) => ({ ...previous, entrada: { ...previous.entrada, [key]: value } }));
+  const setYear = (ano: Ano) => setEstado((previous) => ({ ...previous, ano }));
+  const setScenario = (index: number) =>
+    setAjustes((previous) => ({ ...previous, cenario: index }));
+  const setCustom = (next: (previous: CenarioPersonalizado) => CenarioPersonalizado) =>
+    setAjustes((previous) => ({ ...previous, personalizado: next(custom) }));
+  const saveFailed = storageError !== null;
   if (!canUseCore(products))
     return (
       <>
@@ -220,7 +171,7 @@ export function Calculator() {
         <div className="field regime-field">
           <label>Regime tributário</label>
           <div className="regime-chips" role="group" aria-label="Regime tributário">
-            {reformaData.regimes.map((regime) => (
+            {data.regimes.map((regime) => (
               <Button
                 key={regime}
                 variant="regime"
@@ -238,7 +189,7 @@ export function Calculator() {
             label="Setor de atividade"
             value={input.setor}
             onChange={(value) => update("setor", value)}
-            options={reformaData.sectors.map((sector) => ({
+            options={data.sectors.map((sector) => ({
               value: sector.name,
               label: sector.name,
             }))}
@@ -274,15 +225,15 @@ export function Calculator() {
               id="anexo"
               label="Anexo do Simples"
               value={input.anexo ?? "III"}
-              onChange={(value) => update("anexo", value as CalcInput["anexo"])}
-              options={reformaData.anexos.map((value) => ({ value, label: `Anexo ${value}` }))}
+              onChange={(value) => update("anexo", value as Entrada["anexo"])}
+              options={data.anexos.map((value) => ({ value, label: `Anexo ${value}` }))}
             />
             <SelectField
               id="opcao"
               label="Opção do Simples"
               value={input.opcao ?? "Dentro do DAS"}
-              onChange={(value) => update("opcao", value as CalcInput["opcao"])}
-              options={reformaData.opcoesSimples.map((value) => ({ value, label: value }))}
+              onChange={(value) => update("opcao", value as Entrada["opcao"])}
+              options={data.opcoesSimples.map((value) => ({ value, label: value }))}
             />
           </div>
         )}
@@ -291,8 +242,8 @@ export function Calculator() {
             id="mei"
             label="Atividade do MEI"
             value={input.tipoMei ?? "Serviços"}
-            onChange={(value) => update("tipoMei", value as CalcInput["tipoMei"])}
-            options={reformaData.tiposMei.map((value) => ({ value, label: value }))}
+            onChange={(value) => update("tipoMei", value as Entrada["tipoMei"])}
+            options={data.tiposMei.map((value) => ({ value, label: value }))}
           />
         )}
         {input.regime === "Lucro Real" && (
@@ -317,7 +268,7 @@ export function Calculator() {
             label="Ano de comparação"
             value={year}
             onChange={(value) => setYear(value === "HOJE" ? "HOJE" : (Number(value) as Ano))}
-            options={reformaData.years.map((value) => ({
+            options={data.years.map((value) => ({
               value,
               label: value === "HOJE" ? "Hoje" : String(value),
             }))}
@@ -327,13 +278,13 @@ export function Calculator() {
             label="Cenário de referência"
             value={scenario}
             onChange={(value) => setScenario(Number(value))}
-            options={reformaData.scenarios.map((item, index) => ({
+            options={data.scenarios.map((item, index) => ({
               value: index,
-              label: index === 3 ? "Personalizado" : item.name,
+              label: nomeCenario(item),
             }))}
           />
         </div>
-        {scenario === 3 && (
+        {scenario === personalizadoIdx && (
           <div className="extra-grid">
             {(["cbs2728", "cbs2933", "ibsRef"] as const).map((key) => (
               <div className="field" key={key}>
@@ -365,7 +316,7 @@ export function Calculator() {
         <div className="scenario-note">
           <Info size={16} />
           <p>
-            {scenario === 3
+            {scenario === personalizadoIdx
               ? "Cenário personalizado com as alíquotas informadas."
               : engine.scenario.note}
           </p>

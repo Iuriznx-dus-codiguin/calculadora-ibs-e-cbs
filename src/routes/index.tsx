@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/reforma/placeholder-page";
+import { Inicio } from "@/components/reforma/inicio/inicio";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -17,5 +17,5 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 function Index() {
-  return <PlaceholderPage title="Início" />;
+  return <Inicio />;
 }

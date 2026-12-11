@@ -12,8 +12,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { AccessProvider } from "@/components/reforma/access-provider";
-import { AppShell } from "@/components/reforma/app-shell";
+import { AccessProvider } from "@/components/reforma/acesso/access-provider";
+import { AppShell } from "@/components/reforma/shell/app-shell";
+import { AjustesProvider } from "@/components/reforma/parametros/ajustes-provider";
 import { Button } from "@/components/ui/button";
 
 function NotFoundComponent() {
@@ -136,9 +137,11 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AccessProvider>
-        <AppShell>
-          <Outlet />
-        </AppShell>
+        <AjustesProvider>
+          <AppShell>
+            <Outlet />
+          </AppShell>
+        </AjustesProvider>
       </AccessProvider>
     </QueryClientProvider>
   );

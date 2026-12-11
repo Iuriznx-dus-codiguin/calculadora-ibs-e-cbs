@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Calculator } from "@/components/reforma/calculator";
+import { Calculator } from "@/components/reforma/calculadora/calculator";
 export const Route = createFileRoute("/calculadora")({
   head: () => ({
     meta: [
