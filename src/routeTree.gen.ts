@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AtualizacoesRouteImport } from './routes/atualizacoes'
 import { Route as CalculadoraRouteImport } from './routes/calculadora'
 import { Route as HistoricoRouteImport } from './routes/historico'
+import { Route as LinhaDoTempoRouteImport } from './routes/linha-do-tempo'
 import { Route as ModulosRouteImport } from './routes/modulos'
 import { Route as ParametrosRouteImport } from './routes/parametros'
 
@@ -36,6 +37,11 @@ const HistoricoRoute = HistoricoRouteImport.update({
   path: '/historico',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LinhaDoTempoRoute = LinhaDoTempoRouteImport.update({
+  id: '/linha-do-tempo',
+  path: '/linha-do-tempo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ModulosRoute = ModulosRouteImport.update({
   id: '/modulos',
   path: '/modulos',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/atualizacoes': typeof AtualizacoesRoute
   '/calculadora': typeof CalculadoraRoute
   '/historico': typeof HistoricoRoute
+  '/linha-do-tempo': typeof LinhaDoTempoRoute
   '/modulos': typeof ModulosRoute
   '/parametros': typeof ParametrosRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/atualizacoes': typeof AtualizacoesRoute
   '/calculadora': typeof CalculadoraRoute
   '/historico': typeof HistoricoRoute
+  '/linha-do-tempo': typeof LinhaDoTempoRoute
   '/modulos': typeof ModulosRoute
   '/parametros': typeof ParametrosRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/atualizacoes': typeof AtualizacoesRoute
   '/calculadora': typeof CalculadoraRoute
   '/historico': typeof HistoricoRoute
+  '/linha-do-tempo': typeof LinhaDoTempoRoute
   '/modulos': typeof ModulosRoute
   '/parametros': typeof ParametrosRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/atualizacoes'
     | '/calculadora'
     | '/historico'
+    | '/linha-do-tempo'
     | '/modulos'
     | '/parametros'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/atualizacoes'
     | '/calculadora'
     | '/historico'
+    | '/linha-do-tempo'
     | '/modulos'
     | '/parametros'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/atualizacoes'
     | '/calculadora'
     | '/historico'
+    | '/linha-do-tempo'
     | '/modulos'
     | '/parametros'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   AtualizacoesRoute: typeof AtualizacoesRoute
   CalculadoraRoute: typeof CalculadoraRoute
   HistoricoRoute: typeof HistoricoRoute
+  LinhaDoTempoRoute: typeof LinhaDoTempoRoute
   ModulosRoute: typeof ModulosRoute
   ParametrosRoute: typeof ParametrosRoute
 }
@@ -138,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HistoricoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/linha-do-tempo': {
+      id: '/linha-do-tempo'
+      path: '/linha-do-tempo'
+      fullPath: '/linha-do-tempo'
+      preLoaderRoute: typeof LinhaDoTempoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/modulos': {
       id: '/modulos'
       path: '/modulos'
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   AtualizacoesRoute: AtualizacoesRoute,
   CalculadoraRoute: CalculadoraRoute,
   HistoricoRoute: HistoricoRoute,
+  LinhaDoTempoRoute: LinhaDoTempoRoute,
   ModulosRoute: ModulosRoute,
   ParametrosRoute: ParametrosRoute,
 }

@@ -1,14 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PlaceholderPage } from "@/components/reforma/comum/placeholder-page";
+import { Parametros } from "@/components/reforma/parametros/parametros";
 export const Route = createFileRoute("/parametros")({
   head: () => ({
     meta: [
       { title: "Parâmetros | Reforma Fácil — IBS e CBS" },
-      { name: "description", content: "Parâmetros de referência da Calculadora Reforma Fácil." },
+      {
+        name: "description",
+        content: "Cenário das alíquotas, premissas federais e fontes da Calculadora Reforma Fácil.",
+      },
       { property: "og:title", content: "Parâmetros | Reforma Fácil — IBS e CBS" },
       {
         property: "og:description",
-        content: "Parâmetros de referência da Calculadora Reforma Fácil.",
+        content: "Cenário das alíquotas, premissas federais e fontes da Calculadora Reforma Fácil.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -17,5 +20,5 @@ export const Route = createFileRoute("/parametros")({
   component: Page,
 });
 function Page() {
-  return <PlaceholderPage title="Parâmetros" />;
+  return <Parametros />;
 }
