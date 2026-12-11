@@ -1,11 +1,5 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
-import {
-  codigosAceitos,
-  demoPermitido,
-  hashCode,
-  accessCodes,
-  type AccessCode,
-} from "@/config/access";
+import { hashCode, accessCodes, type AccessCode } from "@/config/access";
 import type { ProductId } from "@/config/products";
 import type { VersaoParametros } from "@/data/versoes";
 import { useStoredState } from "@/hooks/use-stored-state";
@@ -16,7 +10,7 @@ export type ResultadoAtivacao = { status: "ativado" | "ja-ativo"; produtos: Prod
 
 interface AccessState {
   ready: boolean;
-  /** Códigos ativos e aceitos neste ambiente. */
+  /** Códigos ativos. */
   codigos: AccessCode[];
   products: ProductId[];
   temVitalicio: boolean;
@@ -35,8 +29,7 @@ export function AccessProvider({ children }: { children: ReactNode }) {
   const { value, setValue, ready, error } = useStoredState(acessoStore);
 
   const derived = useMemo(() => {
-    const aceitos = codigosAceitos();
-    const codigos = aceitos.filter((code) => value.hashes.includes(code.hash));
+    const codigos = accessCodes.filter((code) => value.hashes.includes(code.hash));
     const products = [...new Set(codigos.flatMap((code) => code.produtos))];
     const versao = escolherVersao(codigos);
     return {
@@ -53,8 +46,6 @@ export function AccessProvider({ children }: { children: ReactNode }) {
     const hash = await hashCode(input);
     const code = accessCodes.find((entry) => entry.hash === hash);
     if (!code) throw new Error("Código não encontrado. Confira o código recebido por e-mail.");
-    if (code.demo && !demoPermitido())
-      throw new Error("Este código de demonstração não vale no site publicado.");
     if (value.hashes.includes(hash)) return { status: "ja-ativo", produtos: code.produtos };
     setValue((previous) => ({ hashes: [...new Set([...previous.hashes, hash])] }));
     return { status: "ativado", produtos: code.produtos };

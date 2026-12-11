@@ -1,9 +1,8 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { versaoValida } from "@/lib/reforma/versao";
-import { accessCodes, codigosAceitos, demoPermitido, hashCode, normalizeCode } from "./access";
+import { accessCodes, hashCode, normalizeCode } from "./access";
 
 const raiz = path.resolve(__dirname, "../..");
 
@@ -42,29 +41,11 @@ describe("validação do código de acesso", () => {
   });
 });
 
-describe("códigos de demonstração", () => {
-  it("os três códigos do LEIAME existem e estão marcados como demonstração", async () => {
-    const leiame = readFileSync(path.join(raiz, "LEIAME.md"), "utf8");
-    const codigos = [...new Set([...leiame.matchAll(/`(RF-[A-Z]+-DEMO)`/g)].map((m) => m[1]))];
-    expect(codigos).toHaveLength(3);
-    for (const codigo of codigos) {
-      const hash = await hashCode(codigo);
-      const entrada = accessCodes.find((c) => c.hash === hash);
-      expect(entrada?.demo).toBe(true);
-    }
-  });
-  it("valem só onde CODIGOS_DEMO permite", () => {
-    expect(demoPermitido("desenvolvimento", true)).toBe(true);
-    expect(demoPermitido("desenvolvimento", false)).toBe(false);
-    expect(demoPermitido("sempre", false)).toBe(true);
-    expect(demoPermitido("nunca", true)).toBe(false);
-  });
-  it("ficam fora da lista aceita quando desligados", () => {
-    const lista = [
-      { hash: "a".repeat(64), produtos: ["core" as const], versaoMaxima: "1.1", demo: true },
-      { hash: "b".repeat(64), produtos: ["core" as const], versaoMaxima: "1.1" },
-    ];
-    expect(codigosAceitos(lista, false).map((c) => c.hash)).toEqual(["b".repeat(64)]);
-    expect(codigosAceitos(lista, true)).toHaveLength(2);
+describe("código de acesso único", () => {
+  it("existe um só código e ele libera todos os produtos", () => {
+    expect(accessCodes).toHaveLength(1);
+    expect([...(accessCodes[0]?.produtos ?? [])].sort()).toEqual(
+      ["combo_pro", "core", "lifetime", "planejamento", "split"],
+    );
   });
 });

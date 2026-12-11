@@ -235,13 +235,11 @@ Só as entradas v1.0 e v1.1 de `versoes.ts` e a nova v1.2 devem aparecer.
    - `os valores de referência da planilha`, que ficam fixos na v1.1 e **não devem mudar**. Se mudarem, algo além dos cenários foi alterado.
 
 3. Confira na tela, com `npm run dev`:
-   - [ ] Com `RF-PRO-DEMO` (tem o Vitalício), o rodapé mostra "Parâmetros v1.2 — DD/MM/AAAA".
+   - [ ] Com o código de acesso (tem o Vitalício), o rodapé mostra "Parâmetros v1.2 — DD/MM/AAAA".
    - [ ] Em **Parâmetros**, o cenário marcado é o novo padrão, com o nome e a nota certos.
    - [ ] Na **Calculadora**, o resultado de 2027 mudou na direção esperada em relação à v1.1. Se o valor não mudou, só o texto muda.
-   - [ ] Em uma janela anônima, com `RF-CORE-DEMO` (código da v1.1), o rodapé continua em v1.1. A Início mostra "Nova versão dos parâmetros: v1.2", e a tela Atualizações lista a v1.2 como "Não incluída no seu código".
    - [ ] No **Histórico**, uma simulação salva antes continua com "Parâmetros v1.1" e os mesmos números. Ao abri-la na ferramenta com o Vitalício, o aviso diz que será recalculada com a v1.2.
 
-   Deixe os códigos de demonstração com `versaoMaxima: "1.1"`: assim o `RF-CORE-DEMO` continua mostrando o aviso de versão nova.
 
 ## 6. Código novo da Calculadora para quem comprar a partir de agora
 

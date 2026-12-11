@@ -21,15 +21,23 @@ import { ModuloPagina } from "@/components/reforma/modulos/modulo-pagina";
 import { AjustesProvider } from "@/components/reforma/parametros/ajustes-provider";
 import { Privacidade } from "@/components/reforma/privacidade/privacidade";
 import { AppShell } from "@/components/reforma/shell/app-shell";
+import { accessCodes } from "@/config/access";
 import { ehModulo } from "@/config/products";
 import { acessoStore } from "@/lib/reforma/stores";
 
-/** Hashes dos códigos de demonstração (os códigos em texto estão só no LEIAME). */
-export const HASH_DEMO = {
-  core: "23b9f088fc44c5560902f9e581b041b0cfed2052bc606ef58a86c460af23ac3e",
-  split: "866c588ef6004a57374eb19224ed4c8eb124dd0ad5c324510380d97c947f1e0d",
-  pro: "dccbc9ae87aff72be5ee5118f2f756aeaf3fcc86b8bfa44f2dc387f737263a90",
+/**
+ * Códigos que existem só nos testes, para cobrir acessos parciais. São acrescentados à lista
+ * real ao importar este arquivo; o código de verdade nunca fica em texto no repositório.
+ */
+export const CODIGO_TESTE = { core: "RF-TESTE-CORE", split: "RF-TESTE-SPLIT" } as const;
+export const HASH_TESTE = {
+  core: "a28c06e7cecc0f591595b5e8856fc1cd4647cd8988d302838f939eff7f626884",
+  split: "ac3b50ceeb5725bff29d10c0f0c40b0dff61aa46e36ec6e53bd9a3288be8e236",
 } as const;
+accessCodes.push(
+  { hash: HASH_TESTE.core, produtos: ["core"], versaoMaxima: "1.1" },
+  { hash: HASH_TESTE.split, produtos: ["core", "split"], versaoMaxima: "1.1" },
+);
 
 export function ativarAcesso(...hashes: string[]) {
   acessoStore.write({ hashes });

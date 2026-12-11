@@ -3,7 +3,7 @@ import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/re
 import { AJUSTES_PADRAO } from "@/lib/reforma/ajustes";
 import { criarSimulacao, historicoStore } from "@/lib/reforma/historico";
 import { ESTADO_CALCULADORA_INICIAL } from "@/lib/reforma/simulacao";
-import { HASH_DEMO, ativarAcesso, renderApp } from "./render-app";
+import { CODIGO_TESTE, HASH_TESTE, ativarAcesso, renderApp } from "./render-app";
 
 afterEach(() => {
   cleanup();
@@ -20,11 +20,11 @@ describe("tela de acesso", () => {
     fireEvent.submit(campo.closest("form")!);
     expect(await screen.findByText(/Código não encontrado/)).toBeInTheDocument();
 
-    fireEvent.change(campo, { target: { value: "rf-core-demo" } });
+    fireEvent.change(campo, { target: { value: CODIGO_TESTE.core.toLowerCase() } });
     fireEvent.submit(campo.closest("form")!);
     expect(await screen.findByRole("navigation", { name: "Menu principal" })).toBeInTheDocument();
-    expect(localStorage.getItem("rf:v1:acesso")).toContain(HASH_DEMO.core);
-    expect(localStorage.getItem("rf:v1:acesso")).not.toMatch(/demo/i);
+    expect(localStorage.getItem("rf:v1:acesso")).toContain(HASH_TESTE.core);
+    expect(localStorage.getItem("rf:v1:acesso")).not.toMatch(/teste/i);
   });
 
   it("a página de privacidade abre sem código", async () => {
@@ -36,7 +36,7 @@ describe("tela de acesso", () => {
   });
 
   it("apagar os dados remove todas as chaves rf: e mantém a confirmação na tela", async () => {
-    ativarAcesso(HASH_DEMO.core);
+    ativarAcesso(HASH_TESTE.core);
     const gravado = historicoStore.write({
       simulacoes: [
         criarSimulacao("calculadora", ESTADO_CALCULADORA_INICIAL, {
@@ -64,7 +64,7 @@ describe("tela de acesso", () => {
 
 describe("Calculadora", () => {
   it("mostra o resultado do motor e salva no histórico", async () => {
-    ativarAcesso(HASH_DEMO.core);
+    ativarAcesso(HASH_TESTE.core);
     renderApp("/calculadora");
     expect((await screen.findAllByText(reais("17.530,00"))).length).toBeGreaterThan(0);
     expect(screen.getAllByText(reais("25.638,89")).length).toBeGreaterThan(0);
@@ -94,7 +94,7 @@ describe("Histórico", () => {
     });
 
   it("vazio, mostra como começar", async () => {
-    ativarAcesso(HASH_DEMO.core);
+    ativarAcesso(HASH_TESTE.core);
     renderApp("/historico");
     expect(
       await screen.findByRole("heading", { name: "Nenhuma simulação salva" }),
@@ -103,7 +103,7 @@ describe("Histórico", () => {
   });
 
   it("lista, renomeia e exclui simulações recalculadas pelo motor", async () => {
-    ativarAcesso(HASH_DEMO.core);
+    ativarAcesso(HASH_TESTE.core);
     historicoStore.write({ simulacoes: [sim("Primeira", "a"), sim("Segunda", "b")] });
     renderApp("/historico");
     const primeira = (await screen.findByRole("heading", { name: "Primeira" })).closest("article")!;
@@ -126,7 +126,7 @@ describe("Histórico", () => {
 
 describe("módulos pagos", () => {
   it("sem o produto, mostra o cadeado em vez da ferramenta", async () => {
-    ativarAcesso(HASH_DEMO.core);
+    ativarAcesso(HASH_TESTE.core);
     renderApp("/modulos/split");
     expect(
       await screen.findByRole("heading", {
@@ -136,7 +136,7 @@ describe("módulos pagos", () => {
   });
 
   it("com o produto, carrega a ferramenta sob demanda", async () => {
-    ativarAcesso(HASH_DEMO.split);
+    ativarAcesso(HASH_TESTE.split);
     renderApp("/modulos/split");
     expect(
       await screen.findByRole("heading", { name: /Split\s*payment/ }, { timeout: 5000 }),

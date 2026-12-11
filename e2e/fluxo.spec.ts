@@ -12,7 +12,11 @@ function vigiarRede(page: Page) {
   return externas;
 }
 
-async function entrar(page: Page, codigo = "RF-PRO-DEMO") {
+/** O código real não fica no repositório: informe-o em RF_CODIGO_ACESSO para rodar estes testes. */
+const CODIGO = process.env["RF_CODIGO_ACESSO"] ?? "";
+test.skip(!CODIGO, "Defina RF_CODIGO_ACESSO com o código de acesso.");
+
+async function entrar(page: Page, codigo = CODIGO) {
   await page.goto("/");
   await page.getByRole("textbox", { name: /código de acesso/i }).fill(codigo);
   await page.keyboard.press("Enter");
@@ -25,7 +29,7 @@ test("código → calculadora → salvar → histórico → PDF", async ({ page 
   const erros: string[] = [];
   page.on("pageerror", (e) => erros.push(String(e)));
 
-  await entrar(page, "RF-CORE-DEMO");
+  await entrar(page);
   await page.goto("/calculadora");
   await expect(page.getByText(/R\$\s17\.530,00/).first()).toBeVisible();
 

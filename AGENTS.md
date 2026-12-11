@@ -37,3 +37,4 @@ use the editor.
 - Keep app access and simulations browser-only, using guarded rf: storage helpers; the code gate is a convenience, not a security boundary.
 - Preserve the template's TanStack routing and SSR bootstrap while keeping application operations client-side; no new server functions or services are needed.
 - Keep noUncheckedIndexedAccess disabled for compatibility with the unchanged supplied engine and its reference tests; validate external values at application boundaries instead of changing those source files.
+- Access uses a single code (hash only in src/config/access.ts) that grants every product; tests add fictional partial-access codes in src/test/render-app.tsx, and e2e reads the real code from RF_CODIGO_ACESSO, so the plaintext code never lives in the repo.

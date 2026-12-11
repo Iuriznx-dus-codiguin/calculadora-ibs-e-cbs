@@ -2,15 +2,11 @@
 
 Versão online do kit de planilhas da reforma tributária. Roda inteira no navegador: sem backend, sem banco de dados, sem login e sem envio de dados. O que o usuário salva fica no `localStorage`, em chaves `rf:v1:…`.
 
-## Acesso de demonstração
+## Código de acesso
 
-| Código          | Produtos incluídos                                        |
-| --------------- | --------------------------------------------------------- |
-| `RF-CORE-DEMO`  | Calculadora (`core`)                                      |
-| `RF-SPLIT-DEMO` | `core` e `split`                                          |
-| `RF-PRO-DEMO`   | `core`, `lifetime`, `split`, `planejamento` e `combo_pro` |
+Existe um único código de acesso. Ele libera tudo: Calculadora, Acesso Vitalício, Split payment, Planejamento tributário e Combo PRO, no site publicado e na pré-visualização. O código em texto não fica no repositório, só o hash em `src/config/access.ts`. Maiúsculas e espaços não fazem diferença.
 
-Maiúsculas e espaços não fazem diferença. **Por padrão eles só funcionam em desenvolvimento** (`npm run dev` e pré-visualização do editor), porque este repositório é público e o `RF-PRO-DEMO` libera tudo. Para aceitá-los também no site publicado, mude `CODIGOS_DEMO` para `"sempre"` em `src/config/access.ts` — e volte para `"desenvolvimento"` antes de começar a vender.
+Os testes de tela usam códigos fictícios, criados só dentro dos testes. Para rodar `npm run e2e`, informe o código real na variável `RF_CODIGO_ACESSO`.
 
 O bloqueio por código é uma conveniência de interface, não uma proteção forte: o app e os dados estão no navegador.
 
@@ -89,7 +85,7 @@ Toda leitura passa por `try/catch` e validação com zod; dado vazio, corrompido
 ## Comandos
 
 ```sh
-npm run dev        # servidor local (os códigos de demonstração funcionam aqui)
+npm run dev        # servidor local
 npm test           # testes unitários e de componentes (Vitest)
 npm run typecheck  # verificação de tipos
 npm run lint       # ESLint + Prettier
