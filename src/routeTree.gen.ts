@@ -16,6 +16,7 @@ import { Route as HistoricoRouteImport } from './routes/historico'
 import { Route as LinhaDoTempoRouteImport } from './routes/linha-do-tempo'
 import { Route as ModulosRouteImport } from './routes/modulos'
 import { Route as ParametrosRouteImport } from './routes/parametros'
+import { Route as ModulosModuloRouteImport } from './routes/modulos_.$modulo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const ParametrosRoute = ParametrosRouteImport.update({
   path: '/parametros',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ModulosModuloRoute = ModulosModuloRouteImport.update({
+  id: '/modulos_/$modulo',
+  path: '/modulos/$modulo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/linha-do-tempo': typeof LinhaDoTempoRoute
   '/modulos': typeof ModulosRoute
   '/parametros': typeof ParametrosRoute
+  '/modulos/$modulo': typeof ModulosModuloRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/linha-do-tempo': typeof LinhaDoTempoRoute
   '/modulos': typeof ModulosRoute
   '/parametros': typeof ParametrosRoute
+  '/modulos/$modulo': typeof ModulosModuloRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/linha-do-tempo': typeof LinhaDoTempoRoute
   '/modulos': typeof ModulosRoute
   '/parametros': typeof ParametrosRoute
+  '/modulos_/$modulo': typeof ModulosModuloRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/linha-do-tempo'
     | '/modulos'
     | '/parametros'
+    | '/modulos/$modulo'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/linha-do-tempo'
     | '/modulos'
     | '/parametros'
+    | '/modulos/$modulo'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/linha-do-tempo'
     | '/modulos'
     | '/parametros'
+    | '/modulos_/$modulo'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   LinhaDoTempoRoute: typeof LinhaDoTempoRoute
   ModulosRoute: typeof ModulosRoute
   ParametrosRoute: typeof ParametrosRoute
+  ModulosModuloRoute: typeof ModulosModuloRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParametrosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/modulos_/$modulo': {
+      id: '/modulos_/$modulo'
+      path: '/modulos/$modulo'
+      fullPath: '/modulos/$modulo'
+      preLoaderRoute: typeof ModulosModuloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   LinhaDoTempoRoute: LinhaDoTempoRoute,
   ModulosRoute: ModulosRoute,
   ParametrosRoute: ParametrosRoute,
+  ModulosModuloRoute: ModulosModuloRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

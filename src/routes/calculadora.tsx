@@ -1,6 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Calculator } from "@/components/reforma/calculadora/calculator";
+
+/** `?ajustes=1` abre os Ajustes avançados (usado por "Usar este tratamento na Calculadora"). */
+interface BuscaCalculadora {
+  ajustes?: 1;
+}
+
 export const Route = createFileRoute("/calculadora")({
+  validateSearch: (busca: Record<string, unknown>): BuscaCalculadora =>
+    busca["ajustes"] === 1 || busca["ajustes"] === "1" ? { ajustes: 1 } : {},
   head: () => ({
     meta: [
       { title: "Calculadora | Reforma Fácil — IBS e CBS" },
@@ -20,5 +28,6 @@ export const Route = createFileRoute("/calculadora")({
   component: Page,
 });
 function Page() {
-  return <Calculator />;
+  const { ajustes } = Route.useSearch();
+  return <Calculator abrirAjustes={ajustes === 1} />;
 }

@@ -99,6 +99,8 @@ export const modulos: Modulo[] = [
 /** Preencha com o endereço da landing page do kit. */
 export const kitUrl = "";
 
+export const ehModulo = (id: string): id is ModuleId => modulos.some((m) => m.id === id);
+
 export function canUseCore(ids: readonly ProductId[]) {
   return ids.includes("core") || ids.includes("lifetime");
 }

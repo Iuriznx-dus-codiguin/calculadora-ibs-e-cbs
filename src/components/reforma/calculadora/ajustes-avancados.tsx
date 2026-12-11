@@ -1,23 +1,16 @@
-import { useId, useState, type ReactNode } from "react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  ChevronDown,
-  Plus,
-  SlidersHorizontal,
-  Trash2,
-} from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { AlertTriangle, ChevronDown, Plus, SlidersHorizontal, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Switch } from "@/components/ui/switch";
 import { CampoPercentual, CampoSelecao } from "@/components/reforma/comum/campos";
+import { SomaPercentual } from "@/components/reforma/comum/soma-percentual";
 import type { RFData } from "@/lib/reforma/engine";
-import { percent, pontosPercentuais } from "@/lib/reforma/format";
+import { percent } from "@/lib/reforma/format";
 import {
   AVANCADO_PADRAO,
   PST_PADRAO,
   credFatorPonderado,
-  somaFechada,
   somaPercentuais,
   type Avancado,
   type CamposDoRegime,
@@ -32,25 +25,8 @@ interface Props {
   /** Tratamento do setor escolhido: primeira linha do Módulo A ao ativá-lo. */
   tratamentoDoSetor: string;
   campos: CamposDoRegime;
-}
-
-/** Situação da soma de percentuais (100%), com a diferença em pontos. */
-function SomaPercentual({ valores, rotulo }: { valores: number[]; rotulo: string }) {
-  const soma = somaPercentuais(valores);
-  if (somaFechada(valores))
-    return (
-      <p className="calc-soma is-ok" role="status">
-        <CheckCircle2 size={16} aria-hidden="true" /> {rotulo}: {percent(soma, 0)}.
-      </p>
-    );
-  return (
-    <p className="calc-soma is-erro" role="status">
-      <AlertTriangle size={16} aria-hidden="true" />
-      {rotulo}: {percent(soma, 1)} ({soma < 1 ? "faltam" : "passou"}{" "}
-      {pontosPercentuais(Math.abs(soma - 1)).replace("+", "")}). Ajuste para 100%; até lá, este
-      ajuste não entra no cálculo.
-    </p>
-  );
+  /** Abre o painel já na primeira exibição (ex.: vindo da Classificação). */
+  abertoInicial?: boolean | undefined;
 }
 
 function Modulo({
@@ -98,8 +74,19 @@ function Modulo({
   );
 }
 
-export function AjustesAvancados({ avancado, onChange, data, tratamentoDoSetor, campos }: Props) {
-  const [aberto, setAberto] = useState(false);
+export function AjustesAvancados({
+  avancado,
+  onChange,
+  data,
+  tratamentoDoSetor,
+  campos,
+  abertoInicial = false,
+}: Props) {
+  const [aberto, setAberto] = useState(abertoInicial);
+  const painel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (abertoInicial) painel.current?.scrollIntoView({ block: "start" });
+  }, [abertoInicial]);
   const ativos = [avancado.mixAtivo, avancado.fornecedoresAtivo, avancado.stAtivo].filter(
     Boolean,
   ).length;
@@ -127,7 +114,7 @@ export function AjustesAvancados({ avancado, onChange, data, tratamentoDoSetor, 
   const credFator = credFatorPonderado(avancado.fornecedores);
 
   return (
-    <Collapsible open={aberto} onOpenChange={setAberto} className="calc-avancado">
+    <Collapsible ref={painel} open={aberto} onOpenChange={setAberto} className="calc-avancado">
       <CollapsibleTrigger asChild>
         <button type="button" className="calc-avancado-gatilho">
           <SlidersHorizontal size={18} aria-hidden="true" />

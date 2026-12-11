@@ -20,7 +20,6 @@ export function KitGrid({ incluirCalculadora = true }: { incluirCalculadora?: bo
           nome="Calculadora IBS e CBS"
           promessa={products.core.promessa}
           liberado={canUseCore(liberados)}
-          to="/calculadora"
           preco={products.core.preco === null ? null : formatarPreco(products.core.preco)}
           checkout={products.core.checkout}
         />
@@ -32,7 +31,6 @@ export function KitGrid({ incluirCalculadora = true }: { incluirCalculadora?: bo
           nome={modulo.nome}
           promessa={modulo.promessa}
           liberado={canUseModule(liberados, modulo.id)}
-          to="/modulos"
           preco={precoDoModulo(modulo.id)}
           checkout={products[modulo.produto].checkout}
         />
