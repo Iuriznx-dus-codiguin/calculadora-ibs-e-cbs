@@ -8,6 +8,8 @@ const moedaCompacta = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",
   notation: "compact",
+  // Mínimo explícito: sem ele, alguns motores de Intl mostram "500,0 mil".
+  minimumFractionDigits: 0,
   maximumFractionDigits: 1,
 });
 
@@ -18,6 +20,7 @@ export const brlCompacto = (value: number) => moedaCompacta.format(semZeroNegati
 
 const numeroCompactoFmt = new Intl.NumberFormat("pt-BR", {
   notation: "compact",
+  minimumFractionDigits: 0,
   maximumFractionDigits: 1,
 });
 
