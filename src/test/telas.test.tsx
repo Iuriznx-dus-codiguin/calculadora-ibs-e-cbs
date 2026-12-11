@@ -34,6 +34,26 @@ describe("tela de acesso", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Menu principal" })).toBeNull();
   });
+
+  it("apagar os dados remove todas as chaves rf: e mantém a confirmação na tela", async () => {
+    ativarAcesso(HASH_DEMO.core);
+    historicoStore.write([
+      criarSimulacao("calculadora", ESTADO_CALCULADORA_INICIAL, {
+        nome: "Teste",
+        ajustes: AJUSTES_PADRAO,
+        versao: "1.1",
+      }),
+    ]);
+    renderApp("/privacidade");
+    fireEvent.click(await screen.findByRole("button", { name: "Apagar todos os dados do app" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Apagar tudo" }));
+    expect(
+      await screen.findByText("Pronto: os dados do app foram apagados deste navegador."),
+    ).toBeInTheDocument();
+    expect(Object.keys(localStorage).filter((k) => k.startsWith("rf:"))).toEqual([]);
+    // Sem o acesso, a página continua aberta, agora na moldura pública (sem o menu do app).
+    expect(screen.queryByRole("navigation", { name: "Menu principal" })).toBeNull();
+  });
 });
 
 describe("Calculadora", () => {

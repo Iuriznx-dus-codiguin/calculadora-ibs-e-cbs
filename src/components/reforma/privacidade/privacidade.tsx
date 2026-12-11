@@ -24,15 +24,22 @@ const O_QUE_GUARDA: { parte: string; conteudo: string }[] = [
   { parte: "Módulos", conteudo: "entradas do Split payment, Planejamento, Comparador e Checklist" },
 ];
 
+/**
+ * Lembra, só na memória desta visita, que os dados foram apagados. Apagar o acesso troca a moldura
+ * da página (app → página pública) e remonta esta tela; sem isso a confirmação sumiria.
+ */
+let apagadoNestaVisita = false;
+
 /** Política de privacidade e controle dos dados guardados neste navegador. */
 export function Privacidade({ comAcesso }: { comAcesso: boolean }) {
   const [chaves, setChaves] = useState<string[] | null>(null);
-  const [apagado, setApagado] = useState(false);
+  const [apagado, setApagado] = useState(() => apagadoNestaVisita);
 
   // localStorage só existe no navegador: lido depois da montagem.
   useEffect(() => setChaves(listKeys()), []);
 
   const apagarTudo = () => {
+    apagadoNestaVisita = true;
     for (const chave of listKeys()) {
       removeRaw(chave);
       avisarGravacao(chave);
