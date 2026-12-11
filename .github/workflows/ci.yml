@@ -1,0 +1,67 @@
+# Verificação de cada PR e de cada push na main: nada aqui publica o site
+# (quem publica continua sendo o Lovable, a partir da main).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificacao:
+    name: Tipos, lint, testes, build e orçamento
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+      - name: Verificar tipos
+        run: bun run typecheck
+      - name: Lint
+        run: bun run lint
+      - name: Testes unitários e de componentes
+        run: bun run test
+      - name: Build
+        run: bun run build
+      - name: Orçamento de bundle
+        run: bun run orcamento
+
+  e2e:
+    name: Ponta a ponta (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+      - name: Instalar o Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Fluxo completo, acessibilidade e largura de 360 px
+        run: bun run e2e
+      - name: Guardar evidências da falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-resultados
+          path: test-results/
+          retention-days: 7
