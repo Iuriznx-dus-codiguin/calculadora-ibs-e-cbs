@@ -12,12 +12,15 @@ import { SPLIT_PADRAO, paraSplitInput } from "@/lib/reforma/modulos/split";
 import { ENTRADA_INICIAL, paraCalcInput } from "@/lib/reforma/simulacao";
 import { dadosDaVersao } from "@/lib/reforma/versao";
 
-const versao = versoes.at(-1)!;
+/** Versão de parâmetros da planilha do kit. Fixa: versões novas não mudam estes valores. */
+const VERSAO_PLANILHA = "1.1";
+const versao = versoes.find((v) => v.versao === VERSAO_PLANILHA)!;
 const cenarioTcu = dadosDaVersao(versao.versao).scenarios.findIndex((s) => s.name.includes("TCU"));
 const { engine, data } = montarMotor(versao, { ...AJUSTES_PADRAO, cenario: cenarioTcu });
 
 describe("valores de referência da planilha (cenário TCU)", () => {
-  it("o cenário TCU existe nos dados", () => {
+  it("a versão da planilha e o cenário TCU existem nos dados", () => {
+    expect(versao).toBeDefined();
     expect(cenarioTcu).toBeGreaterThanOrEqual(0);
   });
 
