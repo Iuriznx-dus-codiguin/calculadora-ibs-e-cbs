@@ -1264,8 +1264,8 @@ tbody td {
 .home-empty > svg {
   color: var(--success-ink);
 }
-.home-empty h3,
-.home-last h3 {
+.home-empty h2,
+.home-last h2 {
   font-size: 16px;
   font-weight: 750;
 }
@@ -1280,7 +1280,7 @@ tbody td {
   display: grid;
   gap: 16px;
 }
-.home-last h3 {
+.home-last h2 {
   margin-top: 8px;
 }
 .home-last-figures {
